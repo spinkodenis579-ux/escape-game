@@ -10,41 +10,41 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: #1a1a2e; font-family: Arial, sans-serif; color: #eee; user-select: none; overflow: hidden; width: 100%; height: 100%; height: 100dvh; position: fixed; top: 0; left: 0; }
   #wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100dvh; padding: 4px; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  canvas { border: 3px solid #444; border-radius: 10px; background: #87ceeb; max-width: 100%; max-height: 52vh; touch-action: none; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
-  #hud { margin-top: 4px; font-size: 13px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  canvas { border: 3px solid #444; border-radius: 10px; background: #87ceeb; max-width: 100%; max-height: 46vh; touch-action: none; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+  #hud { margin-top: 4px; font-size: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
   #hud span { color: #ffd700; font-weight: bold; }
-  .topBtns { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: center; align-items: center; margin-top: 4px; max-width: 100%; }
-  #diffBtn, #musicBtn, #pauseBtn, #shopBtn { padding: 5px 10px; font-size: 12px; font-weight: bold; color: #fff; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .topBtns { display: flex; gap: 5px; flex-wrap: nowrap; justify-content: center; align-items: center; margin-top: 4px; max-width: 100%; }
+  #diffBtn, #musicBtn, #pauseBtn, #shopBtn { padding: 4px 8px; font-size: 11px; font-weight: bold; color: #fff; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap; }
   #diffBtn { background: linear-gradient(135deg, #3498db, #2980b9); }
   #musicBtn { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
   #pauseBtn { background: linear-gradient(135deg, #f39c12, #e67e22); }
   #shopBtn { background: linear-gradient(135deg, #f1c40f, #f39c12); color: #1a1a2e; }
   #diffBtn:active, #musicBtn:active, #pauseBtn:active, #shopBtn:active { transform: scale(0.95); }
   #actionBtn { display: none; margin-top: 6px; padding: 10px 22px; font-size: 15px; font-weight: bold; color: #fff; background: linear-gradient(135deg, #2ecc71, #27ae60); border: none; border-radius: 12px; cursor: pointer; }
-  #msg { margin-top: 4px; font-size: 13px; min-height: 16px; font-weight: bold; color: #ffd700; text-align: center; }
-  #touch { display: none; position: fixed; left: 0; right: 0; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); padding: 0 10px; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 10; }
+  #msg { margin-top: 4px; font-size: 12px; min-height: 14px; font-weight: bold; color: #ffd700; text-align: center; }
+  #touch { display: none; position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding: 0 10px; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 10; }
   #touch .tl, #touch .tr { display: flex; gap: 14px; pointer-events: none; }
   #touch button { pointer-events: auto; width: 76px; height: 76px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); color: #fff; font-size: 32px; font-weight: bold; display: flex; align-items: center; justify-content: center; touch-action: manipulation; background: rgba(86, 156, 255, 0.78); box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
   #btnJump { background: rgba(80, 220, 130, 0.85); width: 88px; height: 88px; font-size: 38px; }
   #touch button:active { transform: scale(0.9); background: rgba(255,255,255,0.7); color: #1a1a2e; }
   @media (pointer: coarse) { #touch { display: flex; } }
-  .overlay { display: none; position: fixed; inset: 0; background: rgba(10,10,25,0.88); z-index: 50; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; overflow-y: auto; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(10,10,25,0.9); z-index: 50; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; overflow-y: auto; }
   .overlay.show { display: flex; }
-  .overlay h1 { margin: 0 0 4px 0; font-size: 32px; color: #ffd700; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,0.7); }
-  .overlay h2 { margin: 0 0 8px 0; font-size: 28px; color: #ffd700; }
-  .overlay p { margin: 0; font-size: 15px; color: #ccc; text-align: center; }
-  .bigBtn { width: 260px; padding: 14px 20px; font-size: 18px; font-weight: bold; color: #fff; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
+  .overlay h1 { margin: 0 0 4px 0; font-size: 28px; color: #ffd700; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,0.7); }
+  .overlay h2 { margin: 0 0 6px 0; font-size: 24px; color: #ffd700; }
+  .overlay p { margin: 0; font-size: 13px; color: #ccc; text-align: center; }
+  .bigBtn { width: 240px; padding: 11px 16px; font-size: 16px; font-weight: bold; color: #fff; border: none; border-radius: 14px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
   .bigBtn:active { transform: scale(0.96); }
   .greenBtn { background: linear-gradient(135deg, #2ecc71, #27ae60); }
   .redBtn { background: linear-gradient(135deg, #e74c3c, #c0392b); }
   .purpleBtn { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
   .blueBtn { background: linear-gradient(135deg, #3498db, #2980b9); }
   .orangeBtn { background: linear-gradient(135deg, #f39c12, #e67e22); }
-  .card { background: #262640; border-radius: 12px; padding: 10px 12px; margin: 4px 0; width: 100%; max-width: 360px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .card { background: #262640; border-radius: 12px; padding: 8px 10px; margin: 3px 0; width: 100%; max-width: 360px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .card .info { flex: 1; }
-  .card .title { font-weight: bold; font-size: 15px; color: #fff; }
-  .card .desc { font-size: 12px; color: #aaa; margin-top: 2px; }
-  .card button { padding: 8px 14px; font-size: 13px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; color: #fff; }
+  .card .title { font-weight: bold; font-size: 13px; color: #fff; }
+  .card .desc { font-size: 11px; color: #aaa; margin-top: 2px; }
+  .card button { padding: 6px 11px; font-size: 12px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; color: #fff; }
   .buyBtn { background: linear-gradient(135deg, #f1c40f, #f39c12); color: #1a1a2e !important; }
   .ownedBtn { background: #555; }
   .equippedBtn { background: linear-gradient(135deg, #2ecc71, #27ae60); }
@@ -55,7 +55,7 @@
 <div id="wrap">
   <canvas id="game" width="800" height="500"></canvas>
   <div id="hud">
-    <div>Уровень: <span id="level">1</span>/8</div>
+    <div>Уровень: <span id="level">1</span>/14</div>
     <div>Варенье: <span id="score">0</span></div>
     <div>Рекорд: <span id="best">0</span></div>
     <div>Монеты: <span id="coins">0</span></div>
@@ -83,7 +83,7 @@
 
 <div class="overlay show" id="startOverlay">
   <h1>🏃‍♂️ Побег от Маркеза</h1>
-  <p>Убеги от деда, бабки, пса и медведя!</p>
+  <p>14 уровней, дед, бабка, пёс, медведь, гусь, внуки, лиса!</p>
   <button class="bigBtn greenBtn" id="startPlayBtn">▶ Играть</button>
   <button class="bigBtn blueBtn" id="startShopBtn">🛒 Магазин скинов</button>
   <button class="bigBtn orangeBtn" id="startTasksBtn">🎯 Задания</button>
@@ -100,13 +100,13 @@
 <div class="overlay" id="shopOverlay">
   <h2>🛒 Магазин скинов</h2>
   <p>Монеты: <b id="shopCoins">0</b></p>
-  <div id="shopList" style="width:100%; max-width:380px;"></div>
+  <div id="shopList" style="width:100%; max-width:370px;"></div>
   <button class="bigBtn redBtn" id="shopCloseBtn">← Назад</button>
 </div>
 
 <div class="overlay" id="tasksOverlay">
   <h2>🎯 Задания</h2>
-  <div id="tasksList" style="width:100%; max-width:380px;"></div>
+  <div id="tasksList" style="width:100%; max-width:370px;"></div>
   <button class="bigBtn redBtn" id="tasksCloseBtn">← Назад</button>
 </div>
 
@@ -119,9 +119,9 @@ const W = 800, H = 500;
 function safeGet(key, def) { try { return localStorage.getItem(key) || def; } catch(e) { return def; } }
 function safeSet(key, val) { try { localStorage.setItem(key, val); } catch(e) {} }
 
-let difficulty = safeGet('pitbike_diff', 'normal');
-const DIFF_MULT = { easy: 0.7, normal: 1.0, xard: 1.4 };
-let bestScore = parseInt(safeGet('pitbike_best', '0')) || 0;
+let difficulty = safeGet('markez_diff', 'normal');
+const DIFF_MULT = { easy: 0.7, normal: 1.0, xard: 1.4, xardplus: 1.7 };
+let bestScore = parseInt(safeGet('markez_best', '0')) || 0;
 document.getElementById('best').textContent = bestScore;
 
 let coins = parseInt(safeGet('markez_coins', '0')) || 0;
@@ -135,10 +135,12 @@ function updateCoins() {
 }
 
 const SKINS = [
-  { id: 'default', name: '🧑 Обычный герой', price: 0, color: '#d32f2f', hat: '#1565c0' },
-  { id: 'agent', name: '🕵️ Агент', price: 100, color: '#2c3e50', hat: '#000' },
-  { id: 'king', name: '👑 Король', price: 250, color: '#8e44ad', hat: '#ffd700' },
-  { id: 'cat', name: '🐱 Кот', price: 150, color: '#ff9800', hat: '#ff9800' }
+  { id: 'default', name: '🧑 Обычный герой', price: 0, color: '#d32f2f', hat: '#1565c0', jumpMult: 1, speedMult: 1 },
+  { id: 'agent', name: '🕵️ Агент', price: 100, color: '#2c3e50', hat: '#000', jumpMult: 1, speedMult: 1 },
+  { id: 'king', name: '👑 Король', price: 250, color: '#8e44ad', hat: '#ffd700', jumpMult: 1, speedMult: 1 },
+  { id: 'cat', name: '🐱 Кот', price: 150, color: '#ff9800', hat: '#ff9800', jumpMult: 1, speedMult: 1 },
+  { id: 'bunny', name: '🐇 Заяц (прыгает выше)', price: 200, color: '#ecf0f1', hat: '#ecf0f1', jumpMult: 1.25, speedMult: 1.05 },
+  { id: 'squirrel', name: '🐿️ Белка', price: 180, color: '#8d6e63', hat: '#a1887f', jumpMult: 1.1, speedMult: 1.1 }
 ];
 
 function renderShop() {
@@ -161,24 +163,19 @@ function renderShop() {
     list.appendChild(div);
   });
 }
-updateCoins();
-renderShop();
 
 function defaultTasks() {
   return [
     { id: 'jam5', title: 'Собери 5 варенья', desc: 'За один забег', reward: 50, done: false, claimed: false },
-    { id: 'nohit', title: 'Пройди уровень без потерь', desc: 'Не потеряй ни одной жизни на уровне', reward: 80, done: false, claimed: false },
-    { id: 'lvl3', title: 'Пройди 3 уровня подряд', desc: 'Без проигрыша', reward: 120, done: false, claimed: false }
+    { id: 'nohit', title: 'Пройди уровень без потерь', desc: 'Не потеряй ни одной жизни', reward: 80, done: false, claimed: false },
+    { id: 'lvl3', title: 'Пройди 3 уровня подряд', desc: 'Без проигрыша', reward: 120, done: false, claimed: false },
+    { id: 'lvl9', title: 'Пройди 9 уровень', desc: 'Гусь', reward: 150, done: false, claimed: false },
+    { id: 'lvl14', title: 'Пройди все 14 уровней', desc: 'Финал', reward: 300, done: false, claimed: false }
   ];
 }
 let savedTasks = JSON.parse(safeGet('markez_tasks', '{}'));
 let taskList = defaultTasks().map(t => ({ ...t, done: !!savedTasks[t.id + '_done'], claimed: !!savedTasks[t.id + '_claimed'] }));
-
-function saveTasks() {
-  const o = {};
-  taskList.forEach(t => { o[t.id + '_done'] = t.done; o[t.id + '_claimed'] = t.claimed; });
-  safeSet('markez_tasks', JSON.stringify(o));
-}
+function saveTasks() { const o = {}; taskList.forEach(t => { o[t.id + '_done'] = t.done; o[t.id + '_claimed'] = t.claimed; }); safeSet('markez_tasks', JSON.stringify(o)); }
 function renderTasks() {
   const list = document.getElementById('tasksList');
   list.innerHTML = '';
@@ -194,24 +191,21 @@ function renderTasks() {
     list.appendChild(div);
   });
 }
-renderTasks();
-
-let levelJamCount = 0;
-let livesLostThisLevel = 0;
-let levelsCompletedStreak = 0;
+updateCoins(); renderTasks(); renderShop();
 
 const diffBtn = document.getElementById('diffBtn');
 function updateDiffBtn() {
-  const names = { easy: 'Легко', normal: 'Нормально', xard: 'XARD' };
+  const names = { easy: 'Легко', normal: 'Нормально', xard: 'XARD', xardplus: 'XARD+' };
   diffBtn.textContent = 'Режим: ' + names[difficulty];
   if (difficulty === 'easy') diffBtn.style.background = 'linear-gradient(135deg, #27ae60, #1e8449)';
   else if (difficulty === 'normal') diffBtn.style.background = 'linear-gradient(135deg, #3498db, #2980b9)';
-  else diffBtn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+  else if (difficulty === 'xard') diffBtn.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+  else diffBtn.style.background = 'linear-gradient(135deg, #8e44ad, #6c3483)';
 }
 diffBtn.addEventListener('click', () => {
-  const order = ['easy', 'normal', 'xard'];
+  const order = ['easy', 'normal', 'xard', 'xardplus'];
   difficulty = order[(order.indexOf(difficulty) + 1) % order.length];
-  safeSet('pitbike_diff', difficulty);
+  safeSet('markez_diff', difficulty);
   updateDiffBtn(); load(li);
 });
 updateDiffBtn();
@@ -220,37 +214,22 @@ const startOverlay = document.getElementById('startOverlay');
 const pauseOverlay = document.getElementById('pauseOverlay');
 const shopOverlay = document.getElementById('shopOverlay');
 const tasksOverlay = document.getElementById('tasksOverlay');
-
-function showOverlay(el) {
-  [startOverlay, pauseOverlay, shopOverlay, tasksOverlay].forEach(o => o.classList.remove('show'));
-  el.classList.add('show');
-}
-function hideAllOverlays() {
-  [startOverlay, pauseOverlay, shopOverlay, tasksOverlay].forEach(o => o.classList.remove('show'));
-}
-
+function showOverlay(el) { [startOverlay, pauseOverlay, shopOverlay, tasksOverlay].forEach(o => o.classList.remove('show')); el.classList.add('show'); }
+function hideAllOverlays() { [startOverlay, pauseOverlay, shopOverlay, tasksOverlay].forEach(o => o.classList.remove('show')); }
 let paused = false;
 function setPaused(v) { paused = v; if (v) showOverlay(pauseOverlay); else hideAllOverlays(); }
 
 document.getElementById('startPlayBtn').addEventListener('click', () => { initAudio(); hideAllOverlays(); li = 0; sc = 0; lv = 3; load(0); });
 document.getElementById('startShopBtn').addEventListener('click', () => { renderShop(); showOverlay(shopOverlay); });
 document.getElementById('startTasksBtn').addEventListener('click', () => { renderTasks(); showOverlay(tasksOverlay); });
-
 document.getElementById('pauseBtn').addEventListener('click', () => { if (st === 'play') setPaused(true); });
 document.getElementById('resumeBtn').addEventListener('click', () => setPaused(false));
 document.getElementById('restartBtn').addEventListener('click', () => { setPaused(false); lv = 3; document.getElementById('lives').textContent = lv; load(li); });
 document.getElementById('pauseMusicBtn').addEventListener('click', () => { musicOn = !musicOn; updateMusicBtn(); updatePauseMusicBtn(); initAudio(); if (musicOn) startMusic(); else stopMusic(); });
 document.getElementById('pauseShopBtn').addEventListener('click', () => { renderShop(); showOverlay(shopOverlay); });
 document.getElementById('shopBtn').addEventListener('click', () => { renderShop(); showOverlay(shopOverlay); });
-
-document.getElementById('shopCloseBtn').addEventListener('click', () => {
-  if (paused) showOverlay(pauseOverlay);
-  else if (st === 'play' && !paused) hideAllOverlays();
-  else if (st === 'wgame' || st === 'lose' || st === 'win') hideAllOverlays();
-  else { renderTasks(); showOverlay(startOverlay); }
-});
+document.getElementById('shopCloseBtn').addEventListener('click', () => { if (paused) showOverlay(pauseOverlay); else if (st === 'play' && !paused) hideAllOverlays(); else { renderTasks(); showOverlay(startOverlay); } });
 document.getElementById('tasksCloseBtn').addEventListener('click', () => { renderTasks(); showOverlay(startOverlay); });
-
 document.addEventListener('visibilitychange', () => { if (document.hidden && st === 'play' && !paused) setPaused(true); });
 
 let ac = null, musicTimer = null, musicOn = true;
@@ -267,7 +246,15 @@ function beep(f, d, t, v) { tone(f, d || 0.08, t || 'square', v || 0.05); }
 
 const MELODY = [[523,0.15],[659,0.15],[784,0.15],[659,0.15],[523,0.15],[587,0.15],[659,0.30],[440,0.15],[523,0.15],[659,0.15],[523,0.15],[440,0.15],[494,0.15],[523,0.30]];
 let melodyIdx = 0;
-function playMelody() { if (!ac || !musicOn || paused) return; const m = MELODY[melodyIdx]; tone(m[0], m[1], 'triangle', 0.03); melodyIdx = (melodyIdx + 1) % MELODY.length; musicTimer = setTimeout(playMelody, m[1] * 1000); }
+function playMelody() {
+  if (!ac || !musicOn || paused) return;
+  const m = MELODY[melodyIdx];
+  let freq = m[0];
+  if (isDarkLevel()) freq = freq * 0.5; // страшнее/ниже на тёмных
+  tone(freq, m[1], isDarkLevel() ? 'sawtooth' : 'triangle', 0.03);
+  melodyIdx = (melodyIdx + 1) % MELODY.length;
+  musicTimer = setTimeout(playMelody, m[1] * 1000);
+}
 function startMusic() { initAudio(); if (musicTimer) clearTimeout(musicTimer); if (!musicOn) return; playMelody(); }
 function stopMusic() { if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } }
 
@@ -294,10 +281,12 @@ function evilGrowl(base, dur, vol) {
 function dedGrowl() { evilGrowl(65, 0.5, 0.1); }
 function dogGrowl() { evilGrowl(110, 0.35, 0.1); tone(300, 0.08, 'square', 0.08); setTimeout(() => tone(260, 0.1, 'square', 0.07), 100); }
 function bearGrowl() { evilGrowl(48, 0.8, 0.14); }
+function gooseHiss() { tone(400, 0.25, 'sawtooth', 0.08); setTimeout(() => tone(500, 0.2, 'sawtooth', 0.07), 120); }
+function grandsonYell() { tone(320, 0.1, 'square', 0.08); setTimeout(() => tone(380, 0.12, 'square', 0.07), 100); }
+function foxYelp() { tone(600, 0.08, 'sine', 0.07); setTimeout(() => tone(700, 0.1, 'sine', 0.06), 80); }
 function grannyCatch() { tone(120, 0.35, 'sawtooth', 0.09); setTimeout(() => tone(190, 0.18, 'square', 0.07), 150); }
 function keySound() { tone(900, 0.1, 'sine', 0.06); setTimeout(() => tone(1200, 0.12, 'sine', 0.06), 100); }
 function bonusSound() { tone(700, 0.1, 'sine', 0.06); setTimeout(() => tone(1000, 0.1, 'sine', 0.06), 90); setTimeout(() => tone(1300, 0.12, 'sine', 0.06), 180); }
-function coinSound() { tone(1000, 0.06, 'sine', 0.06); setTimeout(() => tone(1300, 0.08, 'sine', 0.06), 60); }
 
 const keys = {};
 addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase())) e.preventDefault(); initAudio(); if (!musicTimer && musicOn && !paused) startMusic(); });
@@ -310,45 +299,75 @@ bindBtn('btnLeft','l'); bindBtn('btnRight','r'); bindBtn('btnJump','j');
 cv.addEventListener('touchstart', () => { initAudio(); if (!musicTimer && musicOn && !paused) startMusic(); }, { once: true });
 cv.addEventListener('mousedown', () => { initAudio(); if (!musicTimer && musicOn && !paused) startMusic(); }, { once: true });
 
+// ===== УРОВНИ (14) =====
 const LV = [
-  { name:'Кладовая деда', enemy:'ded', enemyName:'Дед', bg:['#87ceeb','#e0f0ff'], sun:'#ffe066', cloud:'rgba(255,255,255,0.85)',
+  { name:'Кладовая деда', enemy:'ded', enemyName:'Дед', bg:['#87ceeb','#e0f0ff'], sun:'#ffe066', cloud:'rgba(255,255,255,0.85)', dark:false,
     p:[[0,460,800,40],[100,380,130,16],[300,340,130,16],[500,380,130,16],[250,260,140,16],[450,220,140,16],[660,300,110,16],[40,220,110,16],[350,150,120,16]],
     d:[400,60,60,80], j:[[150,350],[340,310],[540,350],[290,230],[490,190],[700,270],[80,190],[390,120]],
     b:[[450,200,'shield']], ps:[60,420], gs:[740,420], gs_base:0.85, gs_chase:1.5, dr:260 },
-  { name:'Старый огород', enemy:'ded', enemyName:'Дед', bg:['#f9d71c','#fdf6b2'], sun:'#ff9800', cloud:'rgba(255,255,240,0.85)',
+  { name:'Старый огород', enemy:'ded', enemyName:'Дед', bg:['#f9d71c','#fdf6b2'], sun:'#ff9800', cloud:'rgba(255,255,240,0.85)', dark:false,
     p:[[0,460,800,40],[80,390,120,16],[260,340,120,16],[440,300,120,16],[620,360,120,16],[180,250,130,16],[420,210,130,16],[650,180,110,16],[100,160,110,16],[330,140,120,16]],
     d:[180,60,60,80], j:[[110,360],[290,310],[470,270],[650,330],[210,220],[450,180],[680,150],[130,130],[360,110]],
     b:[[450,170,'shield']], ps:[40,420], gs:[760,420], gs_base:0.95, gs_chase:1.7, dr:280 },
-  { name:'Задний двор', enemy:'ded', enemyName:'Дед', bg:['#ff9a76','#ffd3b6'], sun:'#ffeb3b', cloud:'rgba(255,255,255,0.7)',
+  { name:'Задний двор', enemy:'ded', enemyName:'Дед', bg:['#ff9a76','#ffd3b6'], sun:'#ffeb3b', cloud:'rgba(255,255,255,0.7)', dark:false,
     p:[[0,460,800,40],[60,390,100,16],[220,340,100,16],[380,300,100,16],[540,340,100,16],[700,390,100,16],[140,250,110,16],[320,210,110,16],[520,230,110,16],[680,180,100,16],[80,170,100,16],[250,120,110,16],[480,120,110,16]],
     d:[620,50,60,80], j:[[90,360],[250,310],[410,270],[570,310],[730,360],[170,220],[350,180],[550,200],[710,150],[110,140],[280,90],[510,90]],
     b:[[550,180,'shield']], ps:[40,420], gs:[760,420], gs_base:1.05, gs_chase:1.9, dr:300 },
-  { name:'Чердак бабки', enemy:'babka', enemyName:'Бабка', bg:['#6a5acd','#c3b1e1'], sun:'#f5f5dc', cloud:'rgba(220,210,255,0.6)',
+  { name:'Чердак бабки', enemy:'babka', enemyName:'Бабка', bg:['#6a5acd','#c3b1e1'], sun:'#f5f5dc', cloud:'rgba(220,210,255,0.6)', dark:true,
     p:[[0,460,800,40],[90,380,120,16],[290,330,120,16],[500,290,120,16],[690,240,100,16],[170,230,120,16],[390,190,120,16],[610,160,110,16],[60,140,110,16],[300,100,130,16]],
     d:[700,40,60,80], j:[[120,350],[320,300],[530,260],[720,210],[200,200],[420,160],[640,130],[90,110],[330,70]],
     b:[[640,130,'shield']], ps:[40,420], gs:[760,420], gs_base:0.95, gs_chase:1.6, dr:300 },
-  { name:'Тёмный подвал', enemy:'babka', enemyName:'Бабка', bg:['#2c3e50','#4ca1af'], sun:'#a0d8ef', cloud:'rgba(160,200,230,0.35)',
+  { name:'Тёмный подвал', enemy:'babka', enemyName:'Бабка', bg:['#2c3e50','#4ca1af'], sun:'#a0d8ef', cloud:'rgba(160,200,230,0.35)', dark:true,
     p:[[0,460,800,40],[60,390,110,16],[260,350,110,16],[460,310,110,16],[660,350,110,16],[140,260,110,16],[340,220,110,16],[540,190,110,16],[700,160,90,16],[60,150,100,16],[240,110,110,16],[440,90,110,16]],
     d:[340,40,60,80], j:[[90,360],[290,320],[490,280],[690,320],[170,230],[370,190],[570,160],[730,130],[90,120],[270,80],[470,60]],
     b:[[570,160,'shield']], ps:[40,420], gs:[740,420], gs_base:1.0, gs_chase:1.7, dr:320 },
-  { name:'Летняя кухня', enemy:'babka', enemyName:'Бабка', bg:['#43cea2','#185a9d'], sun:'#fff59d', cloud:'rgba(255,255,255,0.65)',
+  { name:'Летняя кухня', enemy:'babka', enemyName:'Бабка', bg:['#43cea2','#185a9d'], sun:'#fff59d', cloud:'rgba(255,255,255,0.65)', dark:false,
     p:[[0,460,800,40],[110,380,110,16],[290,340,110,16],[490,300,110,16],[680,360,100,16],[180,250,110,16],[370,210,110,16],[560,170,110,16],[710,120,90,16],[70,130,100,16],[260,110,110,16],[450,80,110,16]],
     d:[680,40,60,80], j:[[140,350],[320,310],[520,270],[710,330],[210,220],[400,180],[590,140],[740,90],[100,100],[290,80],[480,50]],
     b:[[590,140,'shield']], ps:[40,420], gs:[760,420], gs_base:1.1, gs_chase:1.85, dr:340 },
-  { name:'Собачья будка', enemy:'dog', enemyName:'Пёс', bg:['#8e9eab','#eef2f3'], sun:'#f5f7fa', cloud:'rgba(255,255,255,0.6)',
+  { name:'Собачья будка', enemy:'dog', enemyName:'Пёс', bg:['#8e9eab','#eef2f3'], sun:'#f5f7fa', cloud:'rgba(255,255,255,0.6)', dark:false,
     p:[[0,460,800,40],[80,390,110,16],[250,340,110,16],[430,300,110,16],[610,350,110,16],[720,250,90,16],[170,240,110,16],[370,200,110,16],[560,180,110,16],[80,150,100,16],[290,110,110,16],[500,90,110,16]],
     d:[700,40,60,80], j:[[110,360],[280,310],[460,270],[640,320],[200,210],[400,170],[590,150],[110,120],[320,80],[530,60]],
     b:[[590,140,'shield']], ps:[40,420], gs:[760,420], gs_base:1.25, gs_chase:2.1, dr:360 },
-  { name:'Медвежья берлога', enemy:'bear', enemyName:'Медведь', bg:['#3e2723','#795548'], sun:'#ffcc80', cloud:'rgba(180,150,120,0.5)',
+  { name:'Медвежья берлога', enemy:'bear', enemyName:'Медведь', bg:['#3e2723','#795548'], sun:'#ffcc80', cloud:'rgba(180,150,120,0.5)', dark:false,
     p:[[0,460,800,40],[70,390,100,16],[230,340,100,16],[400,300,100,16],[570,330,100,16],[700,270,90,16],[150,230,110,16],[330,180,110,16],[520,150,110,16],[80,130,100,16],[260,90,110,16],[470,70,110,16]],
     d:[640,30,60,80], j:[[100,360],[260,310],[430,270],[600,300],[180,200],[360,150],[550,120],[110,100],[290,60],[500,40]],
-    b:[[520,110,'shield']], ps:[40,420], gs:[740,420], gs_base:0.9, gs_chase:1.5, dr:300 }
+    b:[[520,110,'shield']], ps:[40,420], gs:[740,420], gs_base:0.9, gs_chase:1.5, dr:300 },
+  { name:'Гусиный пруд', enemy:'goose', enemyName:'Гусь', bg:['#90caf9','#e3f2fd'], sun:'#fff176', cloud:'rgba(255,255,255,0.8)', dark:false,
+    p:[[0,460,800,40],[90,390,110,16],[260,340,110,16],[430,300,110,16],[600,340,110,16],[720,260,90,16],[170,240,110,16],[360,200,110,16],[540,170,110,16],[70,140,100,16],[270,100,110,16],[470,70,110,16]],
+    d:[680,30,60,80], j:[[120,360],[290,310],[460,270],[630,310],[200,210],[390,170],[570,140],[100,110],[300,70],[500,40]],
+    b:[[570,130,'shield']], ps:[40,420], gs:[740,420], gs_base:1.35, gs_chase:2.2, dr:360 },
+  { name:'Два внука', enemy:'grandson1', enemyName:'Внук (ловкий)', bg:['#fbc02d','#fff9c4'], sun:'#fff59d', cloud:'rgba(255,255,255,0.7)', dark:false,
+    p:[[0,460,800,40],[70,390,100,16],[220,340,100,16],[380,300,100,16],[540,340,100,16],[700,390,100,16],[140,250,110,16],[320,210,110,16],[520,230,110,16],[680,180,100,16],[80,170,100,16],[250,120,110,16],[480,120,110,16]],
+    d:[620,50,60,80], j:[[90,360],[250,310],[410,270],[570,310],[730,360],[170,220],[350,180],[550,200],[710,150],[110,140],[280,90],[510,90]],
+    b:[[550,180,'shield']], ps:[40,420], gs:[760,420], gs_base:1.5, gs_chase:2.3, dr:400 },
+  { name:'Бешеный внук', enemy:'grandson2', enemyName:'Внук (бешеный)', bg:['#ef5350','#ffcdd2'], sun:'#ff8a80', cloud:'rgba(255,255,255,0.6)', dark:false,
+    p:[[0,460,800,40],[80,390,100,16],[240,340,100,16],[420,300,100,16],[600,340,100,16],[720,260,90,16],[160,240,110,16],[340,200,110,16],[540,180,110,16],[70,140,100,16],[260,110,110,16],[460,80,110,16]],
+    d:[690,40,60,80], j:[[110,360],[270,310],[450,270],[630,310],[190,210],[370,170],[570,140],[100,110],[290,80],[490,50]],
+    b:[[570,130,'shield']], ps:[40,420], gs:[760,420], gs_base:1.4, gs_chase:2.2, dr:380 },
+  { name:'Оба внука', enemy:'grandson1', enemyName:'Внук (ловкий)', bg:['#8d6e63','#d7ccc8'], sun:'#ffcc80', cloud:'rgba(255,255,255,0.5)', dark:false,
+    p:[[0,460,800,40],[90,390,110,16],[260,340,110,16],[430,300,110,16],[610,340,110,16],[720,250,90,16],[170,240,110,16],[360,200,110,16],[550,170,110,16],[70,140,100,16],[270,110,110,16],[480,80,110,16]],
+    d:[660,30,60,80], j:[[120,360],[290,310],[460,270],[640,310],[200,210],[390,170],[580,140],[100,110],[300,80],[510,50]],
+    b:[[580,130,'shield']], ps:[40,420], gs:[760,420], gs_base:1.45, gs_chase:2.25, dr:380 },
+  { name:'Лисья нора', enemy:'fox', enemyName:'Лиса', bg:['#ff7043','#ffccbc'], sun:'#ffd54f', cloud:'rgba(255,255,255,0.65)', dark:false,
+    p:[[0,460,800,40],[80,390,110,16],[260,340,110,16],[440,300,110,16],[620,350,110,16],[720,250,90,16],[170,230,110,16],[370,190,110,16],[560,160,110,16],[80,130,100,16],[280,100,110,16],[480,70,110,16]],
+    d:[680,30,60,80], j:[[110,360],[290,310],[470,270],[650,320],[200,200],[400,160],[590,130],[110,100],[310,70],[510,40]],
+    b:[[590,120,'shield']], ps:[40,420], gs:[740,420], gs_base:1.5, gs_chase:2.35, dr:420 },
+  { name:'Хитрый лес', enemy:'fox', enemyName:'Лиса (хитрая)', bg:['#4e342e','#a1887f'], sun:'#ffab91', cloud:'rgba(255,255,255,0.4)', dark:true,
+    p:[[0,460,800,40],[90,390,110,16],[270,340,110,16],[450,300,110,16],[630,350,110,16],[720,250,90,16],[160,230,110,16],[360,190,110,16],[550,160,110,16],[70,130,100,16],[270,100,110,16],[480,70,110,16]],
+    d:[680,30,60,80], j:[[120,360],[300,310],[480,270],[660,320],[200,200],[400,160],[590,130],[100,100],[310,70],[510,40]],
+    b:[[590,120,'shield']], ps:[40,420], gs:[760,420], gs_base:1.55, gs_chase:2.4, dr:420 }
 ];
 
 let li = 0, sc = 0, lv = 3, st = 'play';
 let pl = {}, gp = {}, jr = [], dr = {}, plats = [], keyItem = null, hasKey = false;
 let bonuses = [];
 let shieldActive = false;
+let hedgehog = null;
+let timeNow = 0;
+
+function isDarkLevel() { return LV[li].dark === true; }
+function isXardPlus() { return difficulty === 'xardplus'; }
 
 function pickKeyPos(L) {
   const candidates = L.p.filter(p => p[0] > 40 && p[0] < 700 && p[1] < 420 && p[1] > 40);
@@ -367,11 +386,13 @@ function load(i) {
   keyItem = { x: kp.x, y: kp.y, r:12, t:false };
   hasKey = false;
   shieldActive = false;
-  levelJamCount = 0;
-  livesLostThisLevel = 0;
-  pl = { x:L.ps[0], y:L.ps[1], w:28, h:36, vx:0, vy:0, s:4.2, jf:-13.2, g:false, f:1 };
+  hedgehog = { x: 300, y: 452, dir: 1, speed: 1.2, w: 22, h: 14 };
+  const skin = SKINS.find(s => s.id === equippedSkin) || SKINS[0];
+  pl = { x:L.ps[0], y:L.ps[1], w:28, h:36, vx:0, vy:0, s:4.2, jf:-13.2 * skin.jumpMult, g:false, f:1 };
   const mult = DIFF_MULT[difficulty];
   gp = { x:L.gs[0], y:L.gs[1], w: (L.enemy === 'bear' ? 46 : 34), h: (L.enemy === 'bear' ? 52 : 40), vx:0, vy:0, d:-1, g:false, s:L.gs_base*mult, cs:L.gs_chase*mult, dr:L.dr, jumpCooldown:0, pauseTimer:0, stuckTimer:0, growlTimer:0, stepTimer:0, angry:false, kind:L.enemy };
+  lv = isXardPlus() ? 4 : 3;
+  document.getElementById('lives').textContent = lv;
   st = 'play'; setPaused(false);
   document.getElementById('level').textContent = i + 1;
   document.getElementById('enemyName').textContent = L.enemyName;
@@ -411,10 +432,27 @@ function findJumpPlatform(gx,gy,tx,ty) {
 
 function update() {
   if (st !== 'play' || paused) return;
+  timeNow = Date.now();
+
+  // Ёж бегает по земле туда-сюда
+  if (hedgehog) {
+    hedgehog.x += hedgehog.dir * hedgehog.speed;
+    if (hedgehog.x < 20) { hedgehog.x = 20; hedgehog.dir = 1; }
+    if (hedgehog.x > 760) { hedgehog.x = 760; hedgehog.dir = -1; }
+    hedgehog.y = 460 - hedgehog.h;
+    // Игрок наступил на ежа — подпрыгиваем
+    if (pl.g && Math.abs((pl.x + pl.w/2) - (hedgehog.x + hedgehog.w/2)) < 24 && Math.abs((pl.y + pl.h) - (hedgehog.y + hedgehog.h)) < 10) {
+      pl.vy = -10; pl.g = false;
+      beep(300, 0.1, 'square', 0.06);
+      document.getElementById('msg').textContent = '🦔 Ой! Ёж! Подпрыгнул!';
+    }
+  }
+
   let m = 0;
   if (keys['arrowleft'] || keys['a'] || tk.l) m -= 1;
   if (keys['arrowright'] || keys['d'] || tk.r) m += 1;
-  pl.vx = m * pl.s; if (m !== 0) pl.f = m;
+  const skin = SKINS.find(s => s.id === equippedSkin) || SKINS[0];
+  pl.vx = m * pl.s * skin.speedMult; if (m !== 0) pl.f = m;
   if ((keys['arrowup'] || keys['w'] || keys[' '] || tk.j) && pl.g) { pl.vy = pl.jf; pl.g = false; beep(520, 0.08, 'square', 0.04); }
   applyPhysics(pl, pl.vx);
 
@@ -422,8 +460,8 @@ function update() {
     if (!j.t) {
       const dx = (pl.x + pl.w/2) - j.x, dy = (pl.y + pl.h/2) - j.y;
       if (dx*dx + dy*dy < (j.r+16)*(j.r+16)) {
-        j.t = true; sc++; levelJamCount++; coins += 2; updateCoins(); coinSound();
-        if (sc > bestScore) { bestScore = sc; safeSet('pitbike_best', bestScore); document.getElementById('best').textContent = bestScore; }
+        j.t = true; sc++;
+        if (sc > bestScore) { bestScore = sc; safeSet('markez_best', bestScore); document.getElementById('best').textContent = bestScore; }
         beep(880, 0.06, 'sine', 0.06);
         document.getElementById('score').textContent = sc;
       }
@@ -455,7 +493,7 @@ function update() {
 
   if (gp.pauseTimer > 0) { gp.pauseTimer--; applyPhysics(gp, 0); }
   else {
-    const pauseChance = difficulty === 'xard' ? 0.0008 : 0.0025;
+    const pauseChance = difficulty === 'xardplus' ? 0.0004 : (difficulty === 'xard' ? 0.0008 : 0.0025);
     if (Math.random() < pauseChance && distX < 300 && !gp.angry) gp.pauseTimer = 20 + Math.random()*25;
     const near = Math.abs(distY) < 70, speed = near ? gp.cs : gp.s;
     gp.jumpCooldown--;
@@ -470,6 +508,9 @@ function update() {
     if (gp.growlTimer <= 0 && distX < 260 && Math.abs(distY) < 160) {
       if (gp.kind === 'dog') dogGrowl();
       else if (gp.kind === 'bear') bearGrowl();
+      else if (gp.kind === 'goose') gooseHiss();
+      else if (gp.kind === 'grandson1' || gp.kind === 'grandson2') grandsonYell();
+      else if (gp.kind === 'fox') foxYelp();
       else dedGrowl();
       gp.growlTimer = gp.angry ? 90 + Math.random()*40 : 140 + Math.random()*60;
     }
@@ -482,7 +523,6 @@ function update() {
       gp.x = Math.max(0, gp.x - 100);
     } else {
       lv--; document.getElementById('lives').textContent = lv; grannyCatch();
-      livesLostThisLevel++;
       if (lv <= 0) { st = 'lose'; stopMusic(); document.getElementById('msg').textContent = '😱 ' + LV[li].enemyName + ' поймал!'; const btn = document.getElementById('actionBtn'); btn.textContent = 'Начать заново 🔄'; btn.style.display = 'inline-block'; }
       else { load(li); document.getElementById('msg').textContent = 'Ой! Поймали, но ты вырвался...'; }
     }
@@ -495,25 +535,34 @@ function update() {
       return;
     }
     beep(660, 0.1, 'sine', 0.06);
-    coins += 10; updateCoins(); coinSound();
-    if (levelJamCount >= 5 && !taskList[0].done && !taskList[0].claimed) { taskList[0].done = true; saveTasks(); }
-    if (livesLostThisLevel === 0 && !taskList[1].done && !taskList[1].claimed) { taskList[1].done = true; saveTasks(); }
-    levelsCompletedStreak++;
-    if (levelsCompletedStreak >= 3 && !taskList[2].done && !taskList[2].claimed) { taskList[2].done = true; saveTasks(); }
+    coins += 10; updateCoins();
+    if (li === 8 && !taskList[3].done && !taskList[3].claimed) { taskList[3].done = true; saveTasks(); }
+    if (li === 13 && !taskList[4].done && !taskList[4].claimed) { taskList[4].done = true; saveTasks(); }
     if (li < LV.length - 1) { st = 'win'; document.getElementById('msg').textContent = '🎉 Уровень пройден!'; const btn = document.getElementById('actionBtn'); btn.textContent = 'Следующий уровень ▶'; btn.style.display = 'inline-block'; }
-    else { st = 'wgame'; stopMusic(); document.getElementById('msg').textContent = '🏆 Ты сбежал от всех!'; const btn = document.getElementById('actionBtn'); btn.textContent = 'Играть заново 🔄'; btn.style.display = 'inline-block'; }
+    else { st = 'wgame'; stopMusic(); document.getElementById('msg').textContent = '🏆 Ты сбежал от Маркеза!'; const btn = document.getElementById('actionBtn'); btn.textContent = 'Играть заново 🔄'; btn.style.display = 'inline-block'; }
   }
+}
+
+// ===== РИСОВАНИЕ =====
+function drawHedgehog() {
+  if (!hedgehog) return;
+  const x = hedgehog.x, y = hedgehog.y, w = hedgehog.w, h = hedgehog.h;
+  c.fillStyle = '#5d4037';
+  c.beginPath(); c.arc(x + w/2, y + h/2, h/2 + 4, Math.PI, 0); c.fill();
+  c.fillStyle = '#8d6e63'; c.fillRect(x + 2, y + h/2, w - 4, h/2);
+  c.fillStyle = '#000'; c.beginPath(); c.arc(x + w - 4, y + h/2, 1.5, 0, Math.PI*2); c.fill();
 }
 
 function drawDed() {
   const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ff3b3b';
   c.fillStyle = '#7a1f1f'; c.fillRect(x, y+14, w, h-14);
   c.fillStyle = '#3a0f0f'; c.fillRect(x, y+28, w, 5);
   c.fillStyle = '#e8c39e'; c.beginPath(); c.arc(cx, y+8, 12, 0, Math.PI*2); c.fill();
   c.fillStyle = '#c9c9c9'; c.beginPath(); c.arc(cx, y+2, 12, Math.PI, 0); c.fill(); c.fillRect(x-2,y+2,6,10); c.fillRect(x+w-4,y+2,6,10);
   c.strokeStyle = '#444'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx-8,y+6); c.lineTo(cx-2,y+9); c.moveTo(cx+8,y+6); c.lineTo(cx+2,y+9); c.stroke();
   c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx-4,y+10,2.2,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+4,y+10,2.2,0,Math.PI*2); c.fill();
-  c.fillStyle = '#ff3b3b'; c.beginPath(); c.arc(cx-4,y+10,0.9,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+4,y+10,0.9,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx-4,y+10,0.9,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+4,y+10,0.9,0,Math.PI*2); c.fill();
   c.fillStyle = '#2b0a0a'; c.beginPath(); c.moveTo(cx-6,y+15); c.lineTo(cx+6,y+15); c.lineTo(cx+4,y+18); c.lineTo(cx-4,y+18); c.closePath(); c.fill();
   c.fillStyle = '#f0e6c8'; c.fillRect(cx-4,y+15,2,2); c.fillRect(cx,y+15,2,2); c.fillRect(cx+3,y+15,2,2);
   c.fillStyle = '#e0e0e0'; c.beginPath(); c.moveTo(cx-9,y+16); c.quadraticCurveTo(cx,y+30,cx+9,y+16); c.closePath(); c.fill();
@@ -522,6 +571,7 @@ function drawDed() {
 
 function drawBabka() {
   const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ff1744';
   c.fillStyle = '#2e7d32'; c.fillRect(x,y+14,w,h-14);
   c.fillStyle = '#c8e6c9'; c.fillRect(x+6,y+22,w-12,h-26);
   c.fillStyle = '#1b5e20'; c.fillRect(x,y+28,w,5);
@@ -530,7 +580,7 @@ function drawBabka() {
   c.fillStyle = '#2e7d32'; c.beginPath(); c.arc(x+w-4,y+10,4,0,Math.PI*2); c.fill();
   c.strokeStyle = '#333'; c.lineWidth = 2; c.beginPath(); c.arc(cx-5,y+10,4.5,0,Math.PI*2); c.stroke(); c.beginPath(); c.arc(cx+5,y+10,4.5,0,Math.PI*2); c.stroke();
   c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx-5,y+10,2.3,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+10,2.3,0,Math.PI*2); c.fill();
-  c.fillStyle = '#ff1744'; c.beginPath(); c.arc(cx-5,y+10,1.1,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+10,1.1,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx-5,y+10,1.1,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+10,1.1,0,Math.PI*2); c.fill();
   c.strokeStyle = '#8e2a2a'; c.lineWidth = 2; c.beginPath(); c.arc(cx,y+14,6,0.15*Math.PI,0.85*Math.PI); c.stroke();
   c.fillStyle = '#fff'; c.fillRect(cx-3,y+16,2,2); c.fillRect(cx+1,y+16,2,2);
   c.strokeStyle = '#5a3a1a'; c.lineWidth = 4; const sx = gp.d > 0 ? x + w + 2 : x - 2; c.beginPath(); c.moveTo(sx,y+18); c.lineTo(sx+(gp.d>0?4:-4),y+h); c.stroke();
@@ -538,12 +588,13 @@ function drawBabka() {
 
 function drawDog() {
   const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ff1744';
   c.fillStyle = '#6d4c41'; c.fillRect(x, y+16, w, h-16);
   c.fillStyle = '#795548'; c.beginPath(); c.arc(cx, y+12, 13, 0, Math.PI*2); c.fill();
   c.fillStyle = '#5d4037'; c.beginPath(); c.moveTo(cx-10,y+4); c.lineTo(cx-15,y-4); c.lineTo(cx-5,y+2); c.fill();
   c.beginPath(); c.moveTo(cx+10,y+4); c.lineTo(cx+15,y-4); c.lineTo(cx+5,y+2); c.fill();
   c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx-5,y+11,2.4,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+11,2.4,0,Math.PI*2); c.fill();
-  c.fillStyle = '#ff1744'; c.beginPath(); c.arc(cx-5,y+11,1.1,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+11,1.1,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx-5,y+11,1.1,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+11,1.1,0,Math.PI*2); c.fill();
   c.fillStyle = '#000'; c.beginPath(); c.arc(cx,y+16,3,0,Math.PI*2); c.fill();
   c.fillStyle = '#fff'; c.fillRect(cx-4,y+19,2,3); c.fillRect(cx+2,y+19,2,3);
   c.strokeStyle = '#5d4037'; c.lineWidth = 4; c.beginPath(); c.moveTo(gp.d>0 ? x+w-4 : x+4, y+22); c.lineTo(gp.d>0 ? x+w+10 : x-10, y+12); c.stroke();
@@ -552,20 +603,64 @@ function drawDog() {
 
 function drawBear() {
   const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ff1744';
   c.fillStyle = '#5d4037'; c.fillRect(x, y+18, w, h-18);
   c.fillStyle = '#795548'; c.beginPath(); c.arc(cx, y+14, 17, 0, Math.PI*2); c.fill();
   c.fillStyle = '#5d4037'; c.beginPath(); c.arc(cx-13,y+2,6,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+13,y+2,6,0,Math.PI*2); c.fill();
   c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx-6,y+12,3,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+6,y+12,3,0,Math.PI*2); c.fill();
-  c.fillStyle = '#ff1744'; c.beginPath(); c.arc(cx-6,y+12,1.4,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+6,y+12,1.4,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx-6,y+12,1.4,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+6,y+12,1.4,0,Math.PI*2); c.fill();
   c.fillStyle = '#2b1a10'; c.beginPath(); c.arc(cx,y+19,5,0,Math.PI*2); c.fill();
   c.fillStyle = '#1a0a05'; c.beginPath(); c.arc(cx,y+24,7,0,Math.PI); c.fill();
   c.fillStyle = '#fff'; c.fillRect(cx-5,y+24,3,4); c.fillRect(cx-1,y+24,3,4); c.fillRect(cx+3,y+24,3,4);
   c.fillStyle = '#4e342e'; c.fillRect(x+4,y+h-8,12,8); c.fillRect(x+w-16,y+h-8,12,8);
 }
 
+function drawGoose() {
+  const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ff1744';
+  c.fillStyle = '#f5f5f5'; c.fillRect(x+6, y+18, w-12, h-18);
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, y+14, 12, 0, Math.PI*2); c.fill();
+  c.fillStyle = '#ff9800'; c.beginPath(); c.moveTo(cx-4,y+14); c.lineTo(cx-16,y+18); c.lineTo(cx-4,y+20); c.fill();
+  c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx+2,y+11,2.2,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx+2,y+11,1,0,Math.PI*2); c.fill();
+  c.fillStyle = '#ff9800'; c.fillRect(x+8, y+h-5, 6, 5); c.fillRect(x+w-14, y+h-5, 6, 5);
+}
+
+function drawGrandson(kind) {
+  const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ff1744';
+  const small = kind === 'grandson1';
+  const bodyColor = small ? '#3498db' : '#e67e22';
+  c.fillStyle = bodyColor; c.fillRect(x, y+14, w, h-14);
+  c.fillStyle = '#ffdbac'; c.beginPath(); c.arc(cx, y+8, small ? 10 : 12, 0, Math.PI*2); c.fill();
+  c.fillStyle = '#4e342e'; c.beginPath(); c.arc(cx, y+3, small ? 10 : 12, Math.PI, 0); c.fill();
+  c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx-4,y+10,2,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+4,y+10,2,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx-4,y+10,0.9,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+4,y+10,0.9,0,Math.PI*2); c.fill();
+  c.fillStyle = '#2b0a0a'; c.beginPath(); c.arc(cx,y+15,4,0,Math.PI); c.fill();
+  c.fillStyle = '#4e342e'; c.fillRect(x+3,y+h-4,8,4); c.fillRect(x+w-11,y+h-4,8,4);
+}
+
+function drawFox() {
+  const x = gp.x, y = gp.y, w = gp.w, h = gp.h, cx = x + w/2;
+  const eyeColor = isXardPlus() ? '#9b59b6' : '#ffb300';
+  c.fillStyle = '#e65100'; c.fillRect(x, y+16, w, h-16);
+  c.fillStyle = '#ff7043'; c.beginPath(); c.arc(cx, y+12, 13, 0, Math.PI*2); c.fill();
+  c.fillStyle = '#ff7043'; c.beginPath(); c.moveTo(cx-10,y+4); c.lineTo(cx-14,y-6); c.lineTo(cx-4,y+1); c.fill();
+  c.beginPath(); c.moveTo(cx+10,y+4); c.lineTo(cx+14,y-6); c.lineTo(cx+4,y+1); c.fill();
+  c.fillStyle = '#1a1a1a'; c.beginPath(); c.arc(cx-5,y+11,2.4,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+11,2.4,0,Math.PI*2); c.fill();
+  c.fillStyle = eyeColor; c.beginPath(); c.arc(cx-5,y+11,1.2,0,Math.PI*2); c.fill(); c.beginPath(); c.arc(cx+5,y+11,1.2,0,Math.PI*2); c.fill();
+  c.fillStyle = '#000'; c.beginPath(); c.arc(cx,y+17,2.5,0,Math.PI*2); c.fill();
+  c.strokeStyle = '#e65100'; c.lineWidth = 6; c.beginPath(); c.moveTo(gp.d>0 ? x+w-4 : x+4, y+22); c.lineTo(gp.d>0 ? x+w+14 : x-14, y+6); c.stroke();
+  c.fillStyle = '#4e342e'; c.fillRect(x+4,y+h-6,8,6); c.fillRect(x+w-12,y+h-6,8,6);
+}
+
 function drawEnemy() {
   if (gp.kind === 'dog') drawDog();
   else if (gp.kind === 'bear') drawBear();
+  else if (gp.kind === 'goose') drawGoose();
+  else if (gp.kind === 'grandson1') drawGrandson('grandson1');
+  else if (gp.kind === 'grandson2') drawGrandson('grandson2');
+  else if (gp.kind === 'fox') drawFox();
   else if (LV[li].enemy === 'babka') drawBabka();
   else drawDed();
 }
@@ -575,26 +670,25 @@ function drawPlayer() {
   const x = pl.x, y = pl.y, w = pl.w, h = pl.h, cx = x + w/2, face = pl.f;
   if (shieldActive) { c.strokeStyle = 'rgba(100,200,255,0.8)'; c.lineWidth = 3; c.beginPath(); c.arc(cx, y+h/2, 28, 0, Math.PI*2); c.stroke(); }
   c.fillStyle = '#5d4037'; if (face > 0) c.fillRect(x-7,y+12,9,h-18); else c.fillRect(x+w-2,y+12,9,h-18);
-  c.fillStyle = '#4e342e'; if (face > 0) c.fillRect(x-5,y+16,5,6); else c.fillRect(x+w,y+16,5,6);
   c.fillStyle = '#2c3e70'; c.fillRect(x+3,y+24,w-6,h-24);
-  c.fillStyle = '#24325c'; c.fillRect(x+3,y+30,8,h-30); c.fillRect(x+w-11,y+30,8,h-30);
   c.fillStyle = '#1a1a1a'; c.fillRect(x+1,y+h-4,11,4); c.fillRect(x+w-12,y+h-4,11,4);
   c.fillStyle = skin.color; c.fillRect(x,y+10,w,16);
-  c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(cx-6,y+8,12,4);
   c.fillStyle = '#ffd700'; c.fillRect(cx-1,y+10,2,16);
-  c.fillStyle = skin.color; c.fillRect(x-2,y+13,6,12); c.fillRect(x+w-4,y+13,6,12);
-  c.fillStyle = '#ffdbac'; c.fillRect(x-1,y+23,5,5); c.fillRect(x+w-3,y+23,5,5);
   c.fillStyle = '#ffdbac'; c.beginPath(); c.arc(cx,y+6,9,0,Math.PI*2); c.fill();
   c.fillStyle = skin.hat; c.beginPath(); c.arc(cx,y+3,9,Math.PI,0); c.fill();
   if (equippedSkin === 'cat') {
     c.beginPath(); c.moveTo(cx-8,y+2); c.lineTo(cx-10,y-8); c.lineTo(cx-3,y+0); c.fill();
     c.beginPath(); c.moveTo(cx+8,y+2); c.lineTo(cx+10,y-8); c.lineTo(cx+3,y+0); c.fill();
+  } else if (equippedSkin === 'bunny') {
+    c.fillStyle = '#fff'; c.fillRect(cx-7,y-14,4,14); c.fillRect(cx+3,y-14,4,14);
+    c.fillStyle = '#ffb6c1'; c.fillRect(cx-6,y-12,2,10); c.fillRect(cx+4,y-12,2,10);
+  } else if (equippedSkin === 'squirrel') {
+    c.fillStyle = '#8d6e63'; c.beginPath(); c.arc(cx + (face>0?12:-12), y+14, 10, 0, Math.PI*2); c.fill();
   } else if (equippedSkin === 'king') {
     c.fillStyle = '#ffd700'; c.beginPath(); c.moveTo(cx-8,y+1); c.lineTo(cx-8,y-6); c.lineTo(cx-4,y-3); c.lineTo(cx,y-7); c.lineTo(cx+4,y-3); c.lineTo(cx+8,y-6); c.lineTo(cx+8,y+1); c.closePath(); c.fill();
   } else {
     if (face > 0) c.fillRect(cx,y+2,11,3); else c.fillRect(cx-11,y+2,11,3);
   }
-  c.fillStyle = '#fff'; c.beginPath(); c.arc(cx,y-1,2,0,Math.PI*2); c.fill();
   c.fillStyle = '#000'; const ed = face * 2; c.beginPath(); c.arc(cx-3+ed,y+7,1.5,0,Math.PI*2); c.arc(cx+3+ed,y+7,1.5,0,Math.PI*2); c.fill();
   c.strokeStyle = '#b03a2e'; c.lineWidth = 1.3; c.beginPath(); c.arc(cx+ed,y+9,3,0.15*Math.PI,0.85*Math.PI); c.stroke();
 }
@@ -603,10 +697,14 @@ function drawBackground() {
   const L = LV[li];
   const grad = c.createLinearGradient(0,0,0,H); grad.addColorStop(0,L.bg[0]); grad.addColorStop(1,L.bg[1]);
   c.fillStyle = grad; c.fillRect(0,0,W,H);
-  c.fillStyle = L.sun; c.beginPath(); c.arc(700,70,40,0,Math.PI*2); c.fill();
-  if (li < 6) { c.strokeStyle = L.sun; c.lineWidth = 3; for (let i=0;i<8;i++) { const a = i*Math.PI/4 + Date.now()*0.0003; c.beginPath(); c.moveTo(700+Math.cos(a)*46,70+Math.sin(a)*46); c.lineTo(700+Math.cos(a)*56,70+Math.sin(a)*56); c.stroke(); } }
-  c.fillStyle = L.cloud; const off = (Date.now()*0.01)%200;
-  c.beginPath(); c.arc(150-off+200,80,25,0,Math.PI*2); c.arc(175-off+200,80,32,0,Math.PI*2); c.arc(205-off+200,80,25,0,Math.PI*2); c.fill();
+  if (!L.dark) {
+    c.fillStyle = L.sun; c.beginPath(); c.arc(700,70,40,0,Math.PI*2); c.fill();
+    if (li < 6) { c.strokeStyle = L.sun; c.lineWidth = 3; for (let i=0;i<8;i++) { const a = i*Math.PI/4 + Date.now()*0.0003; c.beginPath(); c.moveTo(700+Math.cos(a)*46,70+Math.sin(a)*46); c.lineTo(700+Math.cos(a)*56,70+Math.sin(a)*56); c.stroke(); } }
+    c.fillStyle = L.cloud; const off = (Date.now()*0.01)%200;
+    c.beginPath(); c.arc(150-off+200,80,25,0,Math.PI*2); c.arc(175-off+200,80,32,0,Math.PI*2); c.arc(205-off+200,80,25,0,Math.PI*2); c.fill();
+  } else {
+    c.fillStyle = 'rgba(0,0,0,0.85)'; c.fillRect(0,0,W,H);
+  }
 }
 
 function drawBonus(b) {
@@ -619,6 +717,16 @@ function drawBonus(b) {
 
 function draw() {
   drawBackground(); const L = LV[li];
+  // Свет/фонарик на тёмных
+  if (L.dark) {
+    const px = pl.x + pl.w/2, py = pl.y + pl.h/2;
+    const g = c.createRadialGradient(px, py, 10, px, py, 150);
+    g.addColorStop(0, 'rgba(255,255,200,0.25)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(px, py, 150, 0, Math.PI*2); c.fill();
+  }
+
+  // Дверь
   c.fillStyle = '#2e8b57'; c.fillRect(dr.x,dr.y,dr.w,dr.h);
   c.fillStyle = '#1f5f3a'; c.fillRect(dr.x+8,dr.y+8,dr.w-16,dr.h-16);
   c.fillStyle = '#ffd700'; c.beginPath(); c.arc(dr.x+dr.w-14,dr.y+dr.h/2,4,0,Math.PI*2); c.fill();
@@ -634,7 +742,20 @@ function draw() {
     c.fillStyle = '#fff'; c.font = '14px Arial'; c.textAlign = 'center'; c.fillText('🔑', keyItem.x, keyItem.y+5);
   }
 
+  drawHedgehog();
   drawEnemy(); drawPlayer();
+
+  // Затемнение по краям, оставляем круг вокруг игрока на тёмных
+  if (L.dark) {
+    const px = pl.x + pl.w/2, py = pl.y + pl.h/2;
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, W, H);
+    c.arc(px, py, 150, 0, Math.PI*2, true);
+    c.fillStyle = 'rgba(0,0,0,0.75)';
+    c.fill('evenodd');
+    c.restore();
+  }
 
   c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(10,10,320,54);
   c.fillStyle = '#ffd700'; c.font = 'bold 16px Arial'; c.textAlign = 'left'; c.fillText('Уровень ' + (li+1) + ': ' + L.name,18,32);
@@ -643,7 +764,8 @@ function draw() {
   if (shieldActive) { c.fillStyle = '#90caf9'; c.font = 'bold 16px Arial'; c.textAlign = 'center'; c.fillText('🛡️ Щит активен', W/2, 30); }
 
   if (difficulty === 'xard' && st === 'play') { c.fillStyle = 'rgba(231,76,60,0.12)'; c.fillRect(0,0,W,H); c.fillStyle = '#e74c3c'; c.font = 'bold 18px Arial'; c.textAlign = 'center'; c.fillText('🔥 РЕЖИМ XARD 🔥',W/2,30); }
-  if (gp.angry && st === 'play') { c.fillStyle = 'rgba(255,0,0,0.15)'; c.fillRect(0,0,W,H); c.fillStyle = '#ff3b3b'; c.font = 'bold 20px Arial'; c.textAlign = 'center'; c.fillText('😡 ' + L.enemyName.toUpperCase() + ' РАЗОЗЛИЛСЯ!',W/2, difficulty === 'xard' ? 56 : 40); }
+  if (difficulty === 'xardplus' && st === 'play') { c.fillStyle = 'rgba(155,89,182,0.15)'; c.fillRect(0,0,W,H); c.fillStyle = '#9b59b6'; c.font = 'bold 18px Arial'; c.textAlign = 'center'; c.fillText('💜 РЕЖИМ XARD+ 💜',W/2,30); }
+  if (gp.angry && st === 'play') { c.fillStyle = 'rgba(255,0,0,0.15)'; c.fillRect(0,0,W,H); c.fillStyle = '#ff3b3b'; c.font = 'bold 20px Arial'; c.textAlign = 'center'; c.fillText('😡 ' + L.enemyName.toUpperCase() + ' РАЗОЗЛИЛСЯ!',W/2, difficulty === 'xard' || difficulty === 'xardplus' ? 56 : 40); }
 
   if (st === 'win' || st === 'lose' || st === 'wgame') {
     c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(0,0,W,H); c.textAlign = 'center';
@@ -656,7 +778,7 @@ function draw() {
 document.getElementById('actionBtn').addEventListener('click', () => {
   initAudio();
   if (st === 'win') { li++; load(li); if (musicOn) startMusic(); }
-  else if (st === 'lose' || st === 'wgame') { li = 0; sc = 0; lv = 3; levelsCompletedStreak = 0; document.getElementById('score').textContent = 0; document.getElementById('lives').textContent = 3; load(0); if (musicOn) startMusic(); }
+  else if (st === 'lose' || st === 'wgame') { li = 0; sc = 0; lv = 3; document.getElementById('score').textContent = 0; document.getElementById('lives').textContent = 3; load(0); if (musicOn) startMusic(); }
 });
 
 document.addEventListener('touchstart', () => { initAudio(); if (!musicTimer && musicOn && !paused) startMusic(); }, { once: true });
