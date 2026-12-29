@@ -1,0 +1,9 @@
+{
+  "name": "Побег от деда",
+  "short_name": "Побег",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e"
+}
