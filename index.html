@@ -140,11 +140,12 @@ div.appendChild(btn);list.appendChild(div);
 });
 }
 
+// ===== ЗАДАНИЯ (новые) =====
 function defaultTasks(){return[
 {id:'jam5',title:'Собери 5 клубники',desc:'За один забег',reward:50,done:false,claimed:false},
-{id:'nohit',title:'Пройди уровень без потерь',desc:'Не потеряй жизни',reward:80,done:false,claimed:false},
-{id:'lvl3',title:'Пройди 3 уровня подряд',desc:'Без проигрыша',reward:120,done:false,claimed:false},
-{id:'lvl9',title:'Пройди 9 уровень',desc:'Гусь',reward:150,done:false,claimed:false},
+{id:'shield',title:'Используй щит',desc:'Подбери 🛡️ на уровне',reward:40,done:false,claimed:false},
+{id:'onehp',title:'Пройди уровень с 1 жизнью',desc:'Осталась 1 жизнь и прошёл',reward:100,done:false,claimed:false},
+{id:'fox',title:'Убеги от лисы',desc:'Пройди 13 уровень',reward:150,done:false,claimed:false},
 {id:'lvl14',title:'Пройди все 14 уровней',desc:'Финал',reward:300,done:false,claimed:false}
 ]}
 let savedTasks=JSON.parse(safeGet('markez_tasks','{}'));
@@ -173,7 +174,7 @@ else if(difficulty==='normal')diffBtn.style.background='linear-gradient(135deg,#
 else if(difficulty==='xard')diffBtn.style.background='linear-gradient(135deg,#e74c3c,#c0392b)';
 else diffBtn.style.background='linear-gradient(135deg,#8e44ad,#6c3483)';
 }
-diffBtn.addEventListener('click',()=>{const order=['easy','normal','xard','xardplus'];difficulty=order[(order.indexOf(difficulty)+1)%order.length];safeSet('markez_diff',difficulty);updateDiffBtn();load(li)});
+diffBtn.addEventListener('click',()=>{const order=['easy','normal','xard','xardplus'];difficulty=order[(order.indexOf(difficulty)+1)%order.length];safeSet('markez_diff',difficulty);updateDiffBtn();load(li,true)});
 updateDiffBtn();
 
 const startOverlay=document.getElementById('startOverlay'),pauseOverlay=document.getElementById('pauseOverlay'),shopOverlay=document.getElementById('shopOverlay'),tasksOverlay=document.getElementById('tasksOverlay');
@@ -182,12 +183,12 @@ function hideAllOverlays(){[startOverlay,pauseOverlay,shopOverlay,tasksOverlay].
 let paused=false;
 function setPaused(v){paused=v;if(v)showOverlay(pauseOverlay);else hideAllOverlays()}
 
-document.getElementById('startPlayBtn').addEventListener('click',()=>{initAudio();hideAllOverlays();li=0;sc=0;lv=3;load(0)});
+document.getElementById('startPlayBtn').addEventListener('click',()=>{initAudio();hideAllOverlays();li=0;sc=0;lv=isXardPlus()?4:3;load(0,true)});
 document.getElementById('startShopBtn').addEventListener('click',()=>{renderShop();showOverlay(shopOverlay)});
 document.getElementById('startTasksBtn').addEventListener('click',()=>{renderTasks();showOverlay(tasksOverlay)});
 document.getElementById('pauseBtn').addEventListener('click',()=>{if(st==='play')setPaused(true)});
 document.getElementById('resumeBtn').addEventListener('click',()=>setPaused(false));
-document.getElementById('restartBtn').addEventListener('click',()=>{setPaused(false);lv=3;document.getElementById('lives').textContent=lv;load(li)});
+document.getElementById('restartBtn').addEventListener('click',()=>{setPaused(false);load(li,true)});
 document.getElementById('pauseMusicBtn').addEventListener('click',()=>{musicOn=!musicOn;updateMusicBtn();updatePauseMusicBtn();initAudio();if(musicOn)startMusic();else stopMusic()});
 document.getElementById('pauseShopBtn').addEventListener('click',()=>{renderShop();showOverlay(shopOverlay)});
 document.getElementById('shopBtn').addEventListener('click',()=>{renderShop();showOverlay(shopOverlay)});
@@ -206,7 +207,6 @@ function initAudio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioC
 function tone(freq,dur,type,vol){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.setValueAtTime(freq,ac.currentTime);g.gain.setValueAtTime(vol||.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur)}catch(e){}}
 function beep(f,d,t,v){tone(f,d||.08,t||'square',v||.05)}
 
-// Разные мелодии под врага
 function enemyMelodyBase(kind){
  if(kind==='dog')return 700;
  if(kind==='bear')return 180;
@@ -235,7 +235,7 @@ function grannyJumpSound(){tone(160,.12,'square',.05);setTimeout(()=>tone(240,.0
 function evilGrowl(base,dur,vol){if(!ac)return;try{const now=ac.currentTime;const o1=ac.createOscillator(),g1=ac.createGain();o1.type='sawtooth';o1.frequency.setValueAtTime(base,now);o1.frequency.linearRampToValueAtTime(base*.7,now+dur);g1.gain.setValueAtTime(vol,now);g1.gain.linearRampToValueAtTime(.001,now+dur);o1.connect(g1);g1.connect(ac.destination);o1.start(now);o1.stop(now+dur);const pulses=Math.round(dur/.09);for(let i=0;i<pulses;i++){const o=ac.createOscillator(),g=ac.createGain();const t=now+i*.09;o.type='sawtooth';o.frequency.setValueAtTime(base*1.4-i*4,t);g.gain.setValueAtTime(vol*.6,t);g.gain.linearRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.07)}}catch(e){}}
 function dedGrowl(){evilGrowl(65,.5,.1)}
 function dogGrowl(){evilGrowl(110,.35,.1);tone(300,.08,'square',.08);setTimeout(()=>tone(260,.1,'square',.07),100)}
-function bearGrowl(){evilGrowl(42,1.0,.22)} // громче и длиннее
+function bearGrowl(){evilGrowl(42,1.0,.22)}
 function gooseHiss(){tone(400,.25,'sawtooth',.08);setTimeout(()=>tone(500,.2,'sawtooth',.07),120)}
 function grandsonYell(){tone(320,.1,'square',.08);setTimeout(()=>tone(380,.12,'square',.07),100)}
 function foxYelp(){tone(600,.08,'sine',.07);setTimeout(()=>tone(700,.1,'sine',.06),80)}
@@ -259,7 +259,6 @@ bindBtn('btnLeft','l');bindBtn('btnRight','r');bindBtn('btnJump','j');
 cv.addEventListener('touchstart',()=>{initAudio();if(!musicTimer&&musicOn&&!paused)startMusic()},{once:true});
 cv.addEventListener('mousedown',()=>{initAudio();if(!musicTimer&&musicOn&&!paused)startMusic()},{once:true});
 
-// ===== 14 УРОВНЕЙ =====
 const LV=[
 {name:'Кладовая деда',enemy:'ded',enemyName:'Дед',bg:['#87ceeb','#e0f0ff'],sun:'#ffe066',cloud:'rgba(255,255,255,0.85)',dark:false,
  p:[[0,460,800,40],[100,380,130,16],[300,340,130,16],[500,380,130,16],[250,260,140,16],[450,220,140,16],[660,300,110,16],[40,220,110,16],[350,150,120,16]],
@@ -313,25 +312,27 @@ function isDarkLevel(){return LV[li].dark===true}
 function isXardPlus(){return difficulty==='xardplus'}
 function pickKeyPos(L){const candidates=L.p.filter(p=>p[0]>40&&p[0]<700&&p[1]<420&&p[1]>40);if(!candidates.length)return{x:400,y:150};const p=candidates[Math.floor(Math.random()*candidates.length)];return{x:p[0]+p[2]/2,y:p[1]-16}}
 
-function load(i){
-const L=LV[i];
-plats=L.p.map(p=>({x:p[0],y:p[1],w:p[2],h:p[3]}));
-dr={x:L.d[0],y:L.d[1],w:L.d[2],h:L.d[3]};
-jr=L.j.map(j=>({x:j[0],y:j[1],r:10,t:false}));
-bonuses=(L.b||[]).map(b=>({x:b[0],y:b[1],r:12,type:b[2],t:false}));
-const kp=pickKeyPos(L);keyItem={x:kp.x,y:kp.y,r:12,t:false};hasKey=false;shieldActive=false;
-jamStreak=0;
-hedgehog={x:300,y:452,dir:1,speed:1.2,w:22,h:14};
-const skin=SKINS.find(s=>s.id===equippedSkin)||SKINS[0];
-pl={x:L.ps[0],y:L.ps[1],w:28,h:36,vx:0,vy:0,s:4.2,jf:-13.2*skin.jumpMult,g:false,f:1};
-const mult=DIFF_MULT[difficulty];
-gp={x:L.gs[0],y:L.gs[1],w:(L.enemy==='bear'?46:34),h:(L.enemy==='bear'?52:40),vx:0,vy:0,d:-1,g:false,s:L.gs_base*mult,cs:L.gs_chase*mult,dr:L.dr,jumpCooldown:0,pauseTimer:0,stuckTimer:0,growlTimer:0,stepTimer:0,angry:false,kind:L.enemy};
-lv=isXardPlus()?4:3;document.getElementById('lives').textContent=lv;
-st='play';setPaused(false);
-document.getElementById('level').textContent=i+1;
-document.getElementById('enemyName').textContent=L.enemyName;
-document.getElementById('msg').textContent='';
-document.getElementById('actionBtn').style.display='none';
+// ВАЖНО: preserveLives=true — не сбрасывать жизни (при ударе/поимке),
+// false/undefined — сброс уровня с полными жизнями
+function load(i,preserveLives){
+ const L=LV[i];
+ plats=L.p.map(p=>({x:p[0],y:p[1],w:p[2],h:p[3]}));
+ dr={x:L.d[0],y:L.d[1],w:L.d[2],h:L.d[3]};
+ jr=L.j.map(j=>({x:j[0],y:j[1],r:10,t:false}));
+ bonuses=(L.b||[]).map(b=>({x:b[0],y:b[1],r:12,type:b[2],t:false}));
+ const kp=pickKeyPos(L);keyItem={x:kp.x,y:kp.y,r:12,t:false};hasKey=false;shieldActive=false;
+ jamStreak=0;
+ hedgehog={x:300,y:452,dir:1,speed:1.2,w:22,h:14};
+ const skin=SKINS.find(s=>s.id===equippedSkin)||SKINS[0];
+ pl={x:L.ps[0],y:L.ps[1],w:28,h:36,vx:0,vy:0,s:4.2,jf:-13.2*skin.jumpMult,g:false,f:1};
+ const mult=DIFF_MULT[difficulty];
+ gp={x:L.gs[0],y:L.gs[1],w:(L.enemy==='bear'?46:34),h:(L.enemy==='bear'?52:40),vx:0,vy:0,d:-1,g:false,s:L.gs_base*mult,cs:L.gs_chase*mult,dr:L.dr,jumpCooldown:0,pauseTimer:0,stuckTimer:0,growlTimer:0,stepTimer:0,angry:false,kind:L.enemy};
+ if(!preserveLives){ lv=isXardPlus()?4:3; document.getElementById('lives').textContent=lv; }
+ st='play';setPaused(false);
+ document.getElementById('level').textContent=i+1;
+ document.getElementById('enemyName').textContent=L.enemyName;
+ document.getElementById('msg').textContent='';
+ document.getElementById('actionBtn').style.display='none';
 }
 
 function ov(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
@@ -378,7 +379,7 @@ for(const j of jr){if(!j.t){const dx=(pl.x+pl.w/2)-j.x,dy=(pl.y+pl.h/2)-j.y;if(d
  beep(880,.06,'sine',.06);document.getElementById('score').textContent=sc}}}
 
 if(keyItem&&!keyItem.t){const dx=(pl.x+pl.w/2)-keyItem.x,dy=(pl.y+pl.h/2)-keyItem.y;if(dx*dx+dy*dy<(keyItem.r+16)*(keyItem.r+16)){keyItem.t=true;hasKey=true;keySound();document.getElementById('msg').textContent='🔑 Ключ найден!'}}
-for(const b of bonuses){if(!b.t){const dx=(pl.x+pl.w/2)-b.x,dy=(pl.y+pl.h/2)-b.y;if(dx*dx+dy*dy<(b.r+16)*(b.r+16)){b.t=true;bonusSound();if(b.type==='shield'){shieldActive=true;document.getElementById('msg').textContent='🛡️ Щит активен!'}}}}
+for(const b of bonuses){if(!b.t){const dx=(pl.x+pl.w/2)-b.x,dy=(pl.y+pl.h/2)-b.y;if(dx*dx+dy*dy<(b.r+16)*(b.r+16)){b.t=true;bonusSound();if(b.type==='shield'){shieldActive=true;document.getElementById('msg').textContent='🛡️ Щит активен!';if(!taskList[1].done&&!taskList[1].claimed){taskList[1].done=true;saveTasks()}}}}}
 
 const pcx=pl.x+pl.w/2,pcy=pl.y+pl.h,gcx=gp.x+gp.w/2,gcy=gp.y+gp.h;
 const dx=pcx-gcx,distX=Math.abs(dx),distY=pcy-gcy;
@@ -410,11 +411,13 @@ else{
  }
 }
 
+// ===== УДАР: жизни уменьшаются, load с preserveLives=true =====
 if(ov(pl,gp)){
  if(shieldActive){shieldActive=false;document.getElementById('msg').textContent='🛡️ Щит спас!';gp.x=Math.max(0,gp.x-100)}
- else{lv--;document.getElementById('lives').textContent=lv;grannyCatch();
+ else{
+  lv--;document.getElementById('lives').textContent=lv;grannyCatch();
   if(lv<=0){st='lose';stopMusic();document.getElementById('msg').textContent='😱 '+LV[li].enemyName+' поймал!';const btn=document.getElementById('actionBtn');btn.textContent='Начать заново 🔄';btn.style.display='inline-block'}
-  else{load(li);document.getElementById('msg').textContent='Ой! Поймали, но ты вырвался...'}
+  else{load(li,true);document.getElementById('msg').textContent='Ой! Поймали! Осталось жизней: '+lv}
  }
 }
 
@@ -422,7 +425,9 @@ if(ov(pl,dr)){
  if(!hasKey){document.getElementById('msg').textContent='🔒 Нужен ключ!';pl.x=Math.max(20,pl.x-40);return}
  beep(660,.1,'sine',.06);
  coins+=10;updateCoins();
- if(li===8&&!taskList[3].done&&!taskList[3].claimed){taskList[3].done=true;saveTasks()}
+ if(sc>=5&&!taskList[0].done&&!taskList[0].claimed){taskList[0].done=true;saveTasks()}
+ if(lv===1&&!taskList[2].done&&!taskList[2].claimed){taskList[2].done=true;saveTasks()}
+ if(li===12&&!taskList[3].done&&!taskList[3].claimed){taskList[3].done=true;saveTasks()}
  if(li===13&&!taskList[4].done&&!taskList[4].claimed){taskList[4].done=true;saveTasks()}
  if(li<LV.length-1){st='win';document.getElementById('msg').textContent='🎉 Уровень пройден!';const btn=document.getElementById('actionBtn');btn.textContent='Следующий уровень ▶';btn.style.display='inline-block'}
  else{st='wgame';stopMusic();victorySound();document.getElementById('msg').textContent='🏆 Ты сбежал от Маркеза!';const btn=document.getElementById('actionBtn');btn.textContent='Играть заново 🔄';btn.style.display='inline-block'}
@@ -510,7 +515,7 @@ function draw(){
 document.getElementById('actionBtn').addEventListener('click',()=>{
  initAudio();
  if(st==='win'){li++;load(li);if(musicOn)startMusic()}
- else if(st==='lose'||st==='wgame'){li=0;sc=0;lv=3;document.getElementById('score').textContent=0;document.getElementById('lives').textContent=3;load(0);if(musicOn)startMusic()}
+ else if(st==='lose'||st==='wgame'){li=0;sc=0;document.getElementById('score').textContent=0;load(0);if(musicOn)startMusic()}
 });
 
 document.addEventListener('touchstart',()=>{initAudio();if(!musicTimer&&musicOn&&!paused)startMusic()},{once:true});
