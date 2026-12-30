@@ -6,107 +6,107 @@
 <title>Побег от Маркеза</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0f172a;color:#f8fafc;font-family:Arial,sans-serif;user-select:none}
-#wrap{display:flex;flex-direction:column;width:100%;height:100dvh}
-#topPanel{background:#111827;border-bottom:2px solid #334155;padding:6px 8px;display:flex;flex-direction:column;gap:5px;z-index:2}
-#hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:12px;font-weight:bold}
-#hud span{color:#ffd700}
-.topBtns{display:flex;gap:5px}
-button{font-family:inherit;cursor:pointer}
-.topBtns button{flex:1;padding:7px 3px;border:0;border-radius:8px;color:white;font-size:11px;font-weight:bold}
-#diffBtn{background:#f59e0b}#soundBtn{background:#3b82f6}#shopBtn{background:#8b5cf6}#tasksBtn{background:#0ea5e9}#pauseBtn{background:#475569}
-#canvasBox{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0f172a;color:#fff;font-family:Arial,sans-serif;user-select:none}
+#app{width:100%;height:100dvh;display:flex;flex-direction:column}
+#top{background:#111827;padding:6px 8px;border-bottom:2px solid #334155}
+#hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-size:12px;font-weight:bold;margin-bottom:6px}
+#hud b{color:#fde047}
+#buttons{display:flex;gap:5px}
+#buttons button{flex:1;padding:7px 2px;border:0;border-radius:8px;color:white;font-size:11px;font-weight:bold}
+#difficulty{background:#f59e0b}#sound{background:#2563eb}#shopButton{background:#8b5cf6}#tasksButton{background:#0891b2}#pauseButton{background:#475569}
+#gameBox{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
 #game{display:block;width:100%;height:100%;touch-action:none}
-#msg{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0f172aeb;border:1px solid #475569;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:bold;color:#fde047;display:none;z-index:3;text-align:center;max-width:90%}
-#actionBtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:12px 22px;border:0;border-radius:12px;background:#22c55e;color:white;font-size:16px;font-weight:bold;display:none;z-index:4}
+#message{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:none;z-index:2;padding:8px 12px;background:#111827ed;border:1px solid #64748b;border-radius:10px;text-align:center;font-size:14px;font-weight:bold;color:#fde047;max-width:90%}
+#action{position:absolute;display:none;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);border:0;border-radius:10px;background:#22c55e;color:#fff;padding:12px 22px;font-size:16px;font-weight:bold}
 #touch{display:flex;justify-content:space-between;align-items:center;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#111827;border-top:2px solid #334155}
-.tg{display:flex;gap:12px}
-#touch button{width:68px;height:56px;border:2px solid #475569;border-radius:16px;background:#1e293b;color:white;font-size:24px;font-weight:bold;touch-action:none}
-#touch button.active{background:#3b82f6}
-#btnJump{width:82px!important;background:#16a34a!important;border-color:#4ade80!important}
-.overlay{position:fixed;inset:0;background:#0f172aee;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;z-index:10;overflow-y:auto}
+.touchGroup{display:flex;gap:12px}
+#touch button{width:68px;height:54px;border:2px solid #475569;border-radius:15px;background:#1e293b;color:#fff;font-size:24px;font-weight:bold;touch-action:none}
+#touch button.active{background:#2563eb}
+#jump{background:#16a34a!important;border-color:#4ade80!important;width:82px!important}
+.overlay{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:18px;background:#0f172aee}
 .overlay.show{display:flex}
-.overlay h1,.overlay h2{margin:0 0 10px;color:#ffd700;text-align:center}
-.overlay p{margin:0 0 12px;font-size:14px;color:#cbd5e1;text-align:center;max-width:380px}
-.bigBtn{width:100%;max-width:280px;padding:12px;margin:5px 0;border:0;border-radius:12px;font-size:16px;font-weight:bold;color:white}
-.g{background:#22c55e}.p{background:#8b5cf6}.b{background:#3b82f6}.s{background:#475569}
-.tabs{display:flex;gap:8px;margin-bottom:10px;width:100%;max-width:360px}
-.tabs button{flex:1;padding:9px;border:0;border-radius:10px;background:#334155;color:white;font-weight:bold}
+.overlay h1,.overlay h2{margin:0 0 10px;text-align:center;color:#fde047}
+.overlay p{max-width:380px;margin:0 0 12px;text-align:center;color:#cbd5e1;font-size:14px;line-height:1.4}
+.big{width:100%;max-width:290px;margin:5px 0;padding:12px;border:0;border-radius:11px;color:#fff;font-size:16px;font-weight:bold}
+.green{background:#22c55e}.purple{background:#8b5cf6}.blue{background:#2563eb}.gray{background:#475569}
+.tabs{display:flex;gap:8px;width:100%;max-width:360px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px;border:0;border-radius:9px;background:#334155;color:#fff;font-weight:bold}
 .tabs button.active{background:#8b5cf6}
-.list{width:100%;max-width:360px;max-height:50dvh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ci{font-size:13px}.ci b{color:#fde047;display:block;margin-bottom:3px}
-.cb{padding:8px 10px;border:0;border-radius:8px;background:#22c55e;color:white;font-size:12px;font-weight:bold}
-.cb.eq{background:#3b82f6}.cb.dis{background:#475569;color:#cbd5e1}
+.list{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;max-height:48dvh;overflow:auto;margin-bottom:10px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#1e293b;border:1px solid #334155;border-radius:10px}
+.info{font-size:13px;line-height:1.4}.info b{display:block;color:#fde047}
+.card button{flex:none;padding:8px 10px;border:0;border-radius:8px;background:#22c55e;color:white;font-weight:bold}
+.card button.selected{background:#2563eb}
+.card button:disabled{background:#475569;color:#cbd5e1}
 </style>
 </head>
 <body>
-<div id="wrap">
-  <div id="topPanel">
+<div id="app">
+  <header id="top">
     <div id="hud">
-      <div>Ур: <span id="lvl">1/12</span></div>
-      <div>🍓 <span id="score">0</span></div>
-      <div>🏆 <span id="best">0</span></div>
-      <div>💵 <span id="coins">0</span></div>
-      <div>❤️ <span id="lives">3</span></div>
-      <div>👾 <span id="enemyName">Дед</span></div>
+      <div>Уровень: <b id="levelText">1/12</b></div>
+      <div>🍓 <b id="scoreText">0</b></div>
+      <div>🏆 <b id="bestText">0</b></div>
+      <div>💵 <b id="coinsText">0</b></div>
+      <div>❤️ <b id="livesText">3</b></div>
+      <div>👾 <b id="enemyText">Дед</b></div>
     </div>
-    <div class="topBtns">
-      <button id="diffBtn">Норм</button>
-      <button id="soundBtn">🔊 Звук</button>
-      <button id="shopBtn">🛒 Скины</button>
-      <button id="tasksBtn">📋 Задания</button>
-      <button id="pauseBtn">⏸ Пауза</button>
+    <div id="buttons">
+      <button id="difficulty">Норм</button>
+      <button id="sound">🔊 Звук</button>
+      <button id="shopButton">🛒 Скины</button>
+      <button id="tasksButton">📋 Задания</button>
+      <button id="pauseButton">⏸ Пауза</button>
     </div>
-  </div>
+  </header>
 
-  <div id="canvasBox">
+  <main id="gameBox">
     <canvas id="game"></canvas>
-    <div id="msg"></div>
-    <button id="actionBtn">Дальше</button>
-  </div>
+    <div id="message"></div>
+    <button id="action">Дальше</button>
+  </main>
 
-  <div id="touch">
-    <div class="tg">
-      <button id="btnLeft">◀</button>
-      <button id="btnRight">▶</button>
+  <footer id="touch">
+    <div class="touchGroup">
+      <button id="left">◀</button>
+      <button id="right">▶</button>
     </div>
-    <button id="btnJump">▲</button>
-  </div>
+    <button id="jump">▲</button>
+  </footer>
 </div>
 
-<div id="startOverlay" class="overlay show">
+<section id="startOverlay" class="overlay show">
   <h1>🏃 Побег от Маркеза</h1>
-  <p>Собирай ягоды и ключ, избегай врагов и доберись до выхода. Управление: стрелки или кнопки на экране, прыжок — пробел или ▲.</p>
-  <button id="startPlayBtn" class="bigBtn g">▶ Играть / продолжить</button>
-  <button id="startShopBtn" class="bigBtn p">🛒 Магазин скинов</button>
-  <button id="startTasksBtn" class="bigBtn b">📋 Задания</button>
-</div>
+  <p>Собирай ягоды и ключ, избегай врагов и доберись до двери. Управление: стрелки или экранные кнопки, прыжок — пробел или ▲.</p>
+  <button id="playButton" class="big green">▶ Играть / продолжить</button>
+  <button id="startShop" class="big purple">🛒 Магазин скинов</button>
+  <button id="startTasks" class="big blue">📋 Задания</button>
+</section>
 
-<div id="pauseOverlay" class="overlay">
+<section id="pauseOverlay" class="overlay">
   <h2>⏸ Пауза</h2>
-  <button id="resumeBtn" class="bigBtn g">▶ Продолжить</button>
-  <button id="restartBtn" class="bigBtn b">🔄 Начать уровень заново</button>
-  <button id="pauseShopBtn" class="bigBtn p">🛒 Магазин</button>
-</div>
+  <button id="resumeButton" class="big green">▶ Продолжить</button>
+  <button id="restartButton" class="big blue">🔄 Начать уровень заново</button>
+  <button id="pauseShop" class="big purple">🛒 Магазин</button>
+</section>
 
-<div id="shopOverlay" class="overlay">
+<section id="shopOverlay" class="overlay">
   <h2>🛒 Магазин</h2>
   <p>Баланс: <b id="shopCoins">0</b> 💵</p>
   <div class="tabs">
-    <button id="tabHero" class="active">🧑 Игрок</button>
-    <button id="tabEnemy">👾 Враги</button>
+    <button id="heroTab" class="active">🧑 Игрок</button>
+    <button id="enemyTab">👾 Враг</button>
   </div>
   <div id="shopList" class="list"></div>
-  <button id="shopCloseBtn" class="bigBtn s">Закрыть</button>
-</div>
+  <button id="closeShop" class="big gray">Закрыть</button>
+</section>
 
-<div id="tasksOverlay" class="overlay">
+<section id="tasksOverlay" class="overlay">
   <h2>📋 Задания</h2>
-  <p>Собирай ягоды, чтобы получить монеты.</p>
+  <p>Собирай ягоды и забирай награды.</p>
   <div id="tasksList" class="list"></div>
-  <button id="tasksCloseBtn" class="bigBtn s">Закрыть</button>
-</div>
+  <button id="closeTasks" class="big gray">Закрыть</button>
+</section>
 
 <script>
 'use strict';
@@ -114,33 +114,66 @@ button{font-family:inherit;cursor:pointer}
 const $ = id => document.getElementById(id);
 const canvas = $('game');
 const ctx = canvas.getContext('2d');
-const box = $('canvasBox');
+const gameBox = $('gameBox');
 
-function read(key, fallback){
-  try{
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : value;
-  }catch(e){ return fallback; }
-}
-function readJSON(key, fallback){
-  try{ return JSON.parse(read(key, JSON.stringify(fallback))); }
-  catch(e){ return fallback; }
-}
-function save(){
-  try{
-    localStorage.setItem('mg_save', JSON.stringify({
-      level, lives, score, best, coins, totalBerries, claimed,
-      ownHero, ownEnemy, heroSkin, enemySkin, difficulty, soundOn
-    }));
-  }catch(e){}
-}
+const WORLD_W = 1400;
+const WORLD_H = 500;
+const GROUND_Y = 455;
+const GRAVITY = 0.58;
 
-const saved = readJSON('mg_save', {});
-let level = Number(saved.level) || 0;
-let lives = Number(saved.lives) || 3;
+const LEVELS = [
+  {name:'Дед',speed:1},
+  {name:'Бабка',speed:1.08},
+  {name:'Пёс',speed:1.16},
+  {name:'Медведь',speed:1.24},
+  {name:'Внуки',speed:1.32},
+  {name:'Гусь',speed:1.4},
+  {name:'Лиса',speed:1.48},
+  {name:'Дед 2',speed:1.56},
+  {name:'Бабка 2',speed:1.64},
+  {name:'Пёс 2',speed:1.72},
+  {name:'Медведь 2',speed:1.82},
+  {name:'Финал',speed:1.92}
+];
+
+const HERO_SKINS = [
+  {id:'default',name:'🧑 Обычный',price:0,color:'#e74c3c',hat:'#3498db',speed:1,jump:1},
+  {id:'agent',name:'🕶️ Агент',price:100,color:'#34495e',hat:'#111827',speed:1,jump:1},
+  {id:'cat',name:'🐱 Кот',price:150,color:'#f39c12',hat:'#e67e22',speed:1,jump:1},
+  {id:'squirrel',name:'🐿️ Белка',price:180,color:'#d35400',hat:'#a04000',speed:1.1,jump:1.1},
+  {id:'bunny',name:'🐰 Кролик',price:200,color:'#f8bbd0',hat:'#f48fb1',speed:1,jump:1.25},
+  {id:'king',name:'👑 Король',price:250,color:'#8e44ad',hat:'#f1c40f',speed:1,jump:1}
+];
+
+const ENEMY_SKINS = [
+  {id:'default',name:'👾 Обычный',price:0,color:'#8b4513'},
+  {id:'cyber',name:'🤖 Кибер',price:200,color:'#00bcd4'},
+  {id:'ghost',name:'👻 Призрак',price:260,color:'#b9c7ff'},
+  {id:'ninja',name:'🥷 Ниндзя',price:320,color:'#292941'},
+  {id:'lava',name:'🌋 Лава',price:400,color:'#f04422'}
+];
+
+const DIFFICULTIES = [
+  {id:'easy',name:'Легко',mult:0.75},
+  {id:'normal',name:'Норм',mult:1},
+  {id:'hard',name:'Сложно',mult:1.35},
+  {id:'expert',name:'Экстрим',mult:1.65}
+];
+
+function loadSave(){
+  try{
+    return JSON.parse(localStorage.getItem('marquezEscapeSave') || '{}');
+  }catch(e){
+    return {};
+  }
+}
+const saved = loadSave();
+
+let level = Number.isInteger(saved.level) ? Math.max(0,Math.min(11,saved.level)) : 0;
 let score = Number(saved.score) || 0;
 let best = Number(saved.best) || 0;
 let coins = Number(saved.coins) || 0;
+let lives = Number.isInteger(saved.lives) ? Math.max(1,saved.lives) : 3;
 let totalBerries = Number(saved.totalBerries) || 0;
 let claimed = Array.isArray(saved.claimed) ? saved.claimed : [];
 let ownHero = Array.isArray(saved.ownHero) ? saved.ownHero : ['default'];
@@ -149,406 +182,360 @@ let heroSkin = saved.heroSkin || 'default';
 let enemySkin = saved.enemySkin || 'default';
 let difficulty = saved.difficulty || 'normal';
 let soundOn = saved.soundOn !== false;
-let shopTab = 'hero';
 
-const HERO_SKINS = [
-  {id:'default', name:'🧑 Обычный', desc:'Классический герой', price:0, color:'#e74c3c', hat:'#3498db', speed:1, jump:1},
-  {id:'agent', name:'🕶️ Агент', desc:'Стильный костюм', price:100, color:'#34495e', hat:'#111827', speed:1, jump:1},
-  {id:'cat', name:'🐱 Кот', desc:'Кошачий стиль', price:150, color:'#f39c12', hat:'#e67e22', speed:1, jump:1},
-  {id:'squirrel', name:'🐿️ Белка', desc:'+10% скорость и прыжок', price:180, color:'#d35400', hat:'#a04000', speed:1.1, jump:1.1},
-  {id:'bunny', name:'🐰 Кролик', desc:'+25% сила прыжка', price:200, color:'#f8bbd0', hat:'#f48fb1', speed:1, jump:1.25},
-  {id:'king', name:'👑 Король', desc:'Золотая корона', price:250, color:'#8e44ad', hat:'#f1c40f', speed:1, jump:1}
-];
-const ENEMY_SKINS = [
-  {id:'default', name:'👾 Обычный', price:0, color:'#8b4513'},
-  {id:'cyber', name:'🤖 Кибер', price:200, color:'#00bcd4'},
-  {id:'ghost', name:'👻 Призрак', price:260, color:'#b9c7ff'},
-  {id:'ninja', name:'🥷 Ниндзя', price:320, color:'#292941'},
-  {id:'lava', name:'🌋 Лава', price:400, color:'#f04422'}
-];
-const LEVELS = [
-  {name:'Дед', bg:'#2d1b00', ground:'#1a0f00', speed:.9},
-  {name:'Бабка', bg:'#1b2d00', ground:'#0f1a00', speed:1},
-  {name:'Пёс', bg:'#1b1b2d', ground:'#0f0f1a', speed:1.1},
-  {name:'Медведь', bg:'#2d1b1b', ground:'#1a0f0f', speed:1.2},
-  {name:'Внуки', bg:'#1b2d2d', ground:'#0f1a1a', speed:1.3},
-  {name:'Гусь', bg:'#2d2d1b', ground:'#1a1a0f', speed:1.4},
-  {name:'Лиса', bg:'#2d1b2d', ground:'#1a0f1a', speed:1.5},
-  {name:'Дед 2', bg:'#3d2b0a', ground:'#2a1a05', speed:1.6},
-  {name:'Бабка 2', bg:'#0a3d2b', ground:'#052a1a', speed:1.7},
-  {name:'Пёс 2', bg:'#0a0a3d', ground:'#05052a', speed:1.8},
-  {name:'Медведь 2', bg:'#3d0a0a', ground:'#2a0505', speed:1.9},
-  {name:'Финал', bg:'#1a1a1a', ground:'#0f0f0f', speed:2}
-];
-const DIFFICULTIES = [
-  {id:'easy', name:'Легко', mult:.7},
-  {id:'normal', name:'Норм', mult:1},
-  {id:'hard', name:'Сложно', mult:1.4},
-  {id:'expert', name:'Экстрим', mult:1.7}
-];
-if(!DIFFICULTIES.some(d=>d.id===difficulty)) difficulty='normal';
 if(!ownHero.includes('default')) ownHero.push('default');
 if(!ownEnemy.includes('default')) ownEnemy.push('default');
-if(!HERO_SKINS.some(s=>s.id===heroSkin)) heroSkin='default';
-if(!ENEMY_SKINS.some(s=>s.id===enemySkin)) enemySkin='default';
+if(!HERO_SKINS.some(s=>s.id===heroSkin && ownHero.includes(s.id))) heroSkin='default';
+if(!ENEMY_SKINS.some(s=>s.id===enemySkin && ownEnemy.includes(s.id))) enemySkin='default';
+if(!DIFFICULTIES.some(d=>d.id===difficulty)) difficulty='normal';
 
-const WORLD_W = 1200;
-const WORLD_H = 500;
-const GRAVITY = .58;
-let viewW = 800, scale = 1, cameraX = 0;
-let player, enemies = [], berries = [], platforms = [], spikes = [];
-let keyItem, exitDoor, particles = [];
-let running = false, paused = false, dead = false;
-let leftHeld = false, rightHeld = false;
-let keys = {};
-let messageTimer = 0, messageCallback = null;
-let audioContext = null;
+let player, enemies=[], berries=[], platforms=[], spikes=[];
+let keyItem, exitDoor, particles=[];
+let running=false, paused=false, dead=false;
+let leftHeld=false, rightHeld=false, keys={};
+let camX=0, scale=1, viewW=800;
+let messageFrames=0, messageCallback=null;
+let shopTab='hero', panelReturn=null, resumeAfterPanel=false;
+let audioContext=null;
 
-function resize(){
-  const r = box.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(1, Math.round(r.width*dpr));
-  canvas.height = Math.max(1, Math.round(r.height*dpr));
-  scale = canvas.height / WORLD_H;
-  viewW = canvas.width / scale;
-}
-window.addEventListener('resize', resize);
-resize();
-
-function updateHud(){
-  $('lvl').textContent = (level+1)+'/'+LEVELS.length;
-  $('score').textContent = score;
-  $('best').textContent = best;
-  $('coins').textContent = coins;
-  $('lives').textContent = lives;
-  $('enemyName').textContent = LEVELS[level % LEVELS.length].name;
-  $('shopCoins').textContent = coins;
-  $('diffBtn').textContent = (DIFFICULTIES.find(d=>d.id===difficulty)||DIFFICULTIES[1]).name;
-  $('soundBtn').textContent = soundOn ? '🔊 Звук' : '🔇 Звук';
-}
-function playSound(freq=600){
-  if(!soundOn) return;
+function save(){
   try{
-    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-    if(audioContext.state==='suspended') audioContext.resume();
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    osc.frequency.value = freq;
-    gain.gain.value = .04;
-    osc.connect(gain);
-    gain.connect(audioContext.destination);
-    osc.start();
-    gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime+.12);
-    osc.stop(audioContext.currentTime+.12);
+    localStorage.setItem('marquezEscapeSave',JSON.stringify({
+      level,score,best,coins,lives,totalBerries,claimed,
+      ownHero,ownEnemy,heroSkin,enemySkin,difficulty,soundOn
+          }));
   }catch(e){}
 }
 
+function resize(){
+  const rect=gameBox.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(rect.width*dpr));
+  canvas.height=Math.max(1,Math.round(rect.height*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  viewW=rect.width;
+  scale=rect.height/WORLD_H;
+}
+window.addEventListener('resize',resize);
+resize();
+
+function updateHud(){
+  $('levelText').textContent=(level+1)+'/'+LEVELS.length;
+  $('scoreText').textContent=score;
+  $('bestText').textContent=best;
+  $('coinsText').textContent=coins;
+  $('livesText').textContent=lives;
+  $('enemyText').textContent=LEVELS[level].name;
+  $('difficulty').textContent=DIFFICULTIES.find(d=>d.id===difficulty).name;
+  $('sound').textContent=soundOn?'🔊 Звук':'🔇 Звук';
+  $('shopCoins').textContent=coins;
+}
+
+function playSound(freq=440){
+  if(!soundOn) return;
+  try{
+    audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==='suspended') audioContext.resume();
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    oscillator.frequency.value=freq;
+    gain.gain.setValueAtTime(0.08,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+0.12);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+0.13);
+  }catch(e){}
+}
+
+function showMessage(text,frames=100,callback=null){
+  $('message').textContent=text;
+  $('message').style.display='block';
+  messageFrames=frames;
+  messageCallback=callback;
+}
+
 function resetLevel(){
-  const lv = LEVELS[level % LEVELS.length];
-  player = {x:55,y:WORLD_H-76,w:28,h:36,vx:0,vy:0,jumps:0,maxJumps:2};
-  const diff = DIFFICULTIES.find(d=>d.id===difficulty) || DIFFICULTIES[1];
-  const enemyCount = 4 + Math.floor(level/3);
-  enemies = [];
-  for(let i=0;i<enemyCount;i++){
-    enemies.push({
-      x:220+Math.random()*760,y:WORLD_H-60,w:32,h:40,
-      vx:-(lv.speed*diff.mult*(.6+Math.random()*.4)),
-      alive:true,phase:Math.random()*6
-    });
+  const platformsBase=[
+    {x:0,y:GROUND_Y,w:WORLD_W,h:45},
+    {x:180,y:365,w:135,h:18},
+    {x:410,y:315,w:145,h:18},
+    {x:665,y:370,w:155,h:18},
+    {x:920,y:305,w:145,h:18},
+    {x:1130,y:365,w:130,h:18}
+  ];
+  platforms=platformsBase.map(p=>({...p}));
+  spikes=[
+    {x:350,y:GROUND_Y-18,w:35,h:18},
+    {x:595,y:GROUND_Y-18,w:40,h:18},
+    {x:855,y:GROUND_Y-18,w:42,h:18},
+    {x:1090,y:GROUND_Y-18,w:34,h:18}
+  ];
+  player={x:45,y:GROUND_Y-38,w:30,h:38,vx:0,vy:0,jumps:0,maxJumps:2,onGround:false,invulnerable:0};
+  const n=LEVELS[level].speed;
+  enemies=[
+    {x:300,y:GROUND_Y-34,w:34,h:34,vx:1.35*n,lo:270,hi:500},
+    {x:700,y:GROUND_Y-34,w:34,h:34,vx:-1.2*n,lo:650,hi:930},
+    {x:1020,y:GROUND_Y-34,w:34,h:34,vx:1.15*n,lo:980,hi:1220}
+  ];
+  berries=[];
+  for(let i=0;i<18;i++){
+    const x=130+i*68;
+    let y=GROUND_Y-27;
+    if(i%4===1)y=345;
+    if(i%4===2)y=295;
+    berries.push({x,y,r:9,taken:false});
   }
-  berries = [];
-  for(let i=0;i<7+Math.floor(level/2);i++){
-    berries.push({
-      x:100+Math.random()*1020,
-      y:WORLD_H-65-Math.random()*170,
-      taken:false,phase:Math.random()*6
-    });
-  }
-  platforms = [];
-  for(let i=0;i<5+Math.floor(level/3);i++){
-    platforms.push({
-      x:150+Math.random()*900,
-      y:WORLD_H-125-Math.random()*135,
-      w:60+Math.random()*65,h:12,
-      move:Math.random()>.65 ? (Math.random()>.5?1:-1) : 0,
-      shift:0
-    });
-  }
-  spikes = [];
-  if(level>2){
-    for(let i=0;i<Math.floor(level/3);i++){
-      spikes.push({x:250+Math.random()*750,y:WORLD_H-54,w:24,h:14});
-    }
-  }
-  keyItem = {x:450+Math.random()*450,y:WORLD_H-115,w:18,h:18,taken:false};
-  exitDoor = {x:WORLD_W-65,y:WORLD_H-90,w:34,h:50,open:false};
-  particles = [];
-  cameraX = 0;
+  keyItem={x:1270,y:GROUND_Y-30,w:18,h:25,taken:false};
+  exitDoor={x:1340,y:GROUND_Y-78,w:40,h:78,open:false};
+  particles=[];
+  camX=0;
+  dead=false;
+  $('action').style.display='none';
+  $('message').style.display='none';
   updateHud();
 }
 
-function showMessage(text, duration=100, callback=null){
-  $('msg').textContent = text;
-  $('msg').style.display = 'block';
-  messageTimer = duration;
-  messageCallback = callback;
-  $('actionBtn').style.display = callback ? 'block' : 'none';
-}
-function hideMessage(){
-  $('msg').style.display = 'none';
-  $('actionBtn').style.display = 'none';
-  messageTimer = 0;
-  messageCallback = null;
-}
-$('actionBtn').onclick = () => {
-  const callback = messageCallback;
-  hideMessage();
-  if(callback) callback();
-};
-
-function collide(a,b){
-  return a.x < b.x+b.w && a.x+a.w > b.x &&
-         a.y < b.y+b.h && a.y+a.h > b.y;
-}
-function burst(x,y,color,count=8){
-  for(let i=0;i<count;i++){
-    particles.push({
-      x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*4-1,
-      life:25+Math.random()*15,color
-    });
-  }
+function rectsOverlap(a,b){
+  return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 }
 
-function loseLife(){
-  if(dead || !running) return;
-  dead = true;
-  lives--;
-  updateHud();
+function collectBerry(berry){
+  berry.taken=true;
+  score++;
+  totalBerries++;
+  coins+=2;
+  if(score>best) best=score;
+  playSound(660);
   save();
-  burst(player.x+player.w/2,player.y+player.h/2,'#ff4444',18);
+  updateHud();
+}
+
+function hurt(){
+  if(player.invulnerable>0||dead) return;
+  lives--;
+  player.invulnerable=100;
+  playSound(130);
   if(lives<=0){
-    showMessage('💀 Игра окончена',180,()=>{
-      level=0;lives=3;score=0;dead=false;
-      save();resetLevel();running=true;
-    });
+    dead=true;
+    running=false;
+    showMessage('Попытки закончились. Нажми «Заново».',999999);
+    $('action').textContent='Заново';
+    $('action').style.display='block';
+    $('action').onclick=()=>{
+      lives=3;
+      resetLevel();
+      running=true;
+      $('action').style.display='none';
+      $('message').style.display='none';
+      save();
+    };
   }else{
-    showMessage('❤️ Потеряна жизнь. Осталось: '+lives,100,()=>{
-      dead=false;resetLevel();running=true;
-    });
+    player.x=Math.max(35,player.x-75);
+    player.vy=-5;
+    showMessage('Ой! Осталось жизней: '+lives,70);
+  }
+  save();
+  updateHud();
+}
+
+function winLevel(){
+  if(level<LEVELS.length-1){
+    level++;
+    coins+=20;
+    save();
+    updateHud();
+    resetLevel();
+    running=false;
+    $('action').textContent='Следующий уровень';
+    $('action').style.display='block';
+    showMessage('Уровень пройден! +20 💵',999999);
+    $('action').onclick=()=>{
+      $('action').style.display='none';
+      $('message').style.display='none';
+      running=true;
+    };
+  }else{
+    running=false;
+    showMessage('Ты прошёл все уровни! Поздравляем! 🎉',999999);
+    $('action').textContent='Играть снова';
+    $('action').style.display='block';
+    $('action').onclick=()=>{
+      level=0;
+      lives=3;
+      resetLevel();
+      $('action').style.display='none';
+      $('message').style.display='none';
+      running=true;
+      save();
+      updateHud();
+    };
   }
 }
 
 function update(){
-  if(!running || paused || dead) return;
+  if(!running||paused||dead) return;
 
-  const lv = LEVELS[level % LEVELS.length];
-  const diff = DIFFICULTIES.find(d=>d.id===difficulty) || DIFFICULTIES[1];
-  const skin = HERO_SKINS.find(s=>s.id===heroSkin) || HERO_SKINS[0];
-
-  let dir = 0;
-  if(leftHeld || keys.ArrowLeft || keys.a || keys.A) dir = -1;
-  if(rightHeld || keys.ArrowRight || keys.d || keys.D) dir = 1;
-
-  player.vx = dir * 4 * diff.mult * skin.speed;
-  player.x += player.vx;
-  player.vy += GRAVITY;
-  const oldBottom = player.y + player.h;
-  player.y += player.vy;
-
-  if(player.y+player.h >= WORLD_H-40){
-    player.y = WORLD_H-40-player.h;
-    player.vy = 0;
-    player.jumps = 0;
+  if(messageFrames>0){
+    messageFrames--;
+    if(messageFrames===0){
+      $('message').style.display='none';
+      if(messageCallback) messageCallback();
+      messageCallback=null;
+    }
   }
 
+  const skin=HERO_SKINS.find(s=>s.id===heroSkin)||HERO_SKINS[0];
+  const moveLeft=leftHeld||keys.ArrowLeft||keys.a||keys.A;
+  const moveRight=rightHeld||keys.ArrowRight||keys.d||keys.D;
+  player.vx=moveLeft?-3.1*skin.speed:moveRight?3.1*skin.speed:0;
+  player.x+=player.vx;
+  player.x=Math.max(0,Math.min(WORLD_W-player.w,player.x));
+
+  player.vy+=GRAVITY;
+  const oldY=player.y;
+  player.y+=player.vy;
+  player.onGround=false;
+
   for(const p of platforms){
-    if(p.move){
-      p.shift += p.move;
-      if(p.shift>45 || p.shift<-45) p.move *= -1;
-    }
-    const px = p.x+p.shift;
-    if(player.vy>=0 && player.x+player.w>px && player.x<px+p.w &&
-       oldBottom<=p.y+8 && player.y+player.h>=p.y){
+    if(player.x+player.w>p.x&&player.x<p.x+p.w&&
+       oldY+player.h<=p.y&&player.y+player.h>=p.y&&player.vy>=0){
       player.y=p.y-player.h;
       player.vy=0;
+      player.onGround=true;
       player.jumps=0;
     }
   }
 
-  for(const s of spikes){
-    if(collide(player,s)){loseLife();return;}
+  if(player.y+player.h>=GROUND_Y){
+    player.y=GROUND_Y-player.h;
+    player.vy=0;
+    player.onGround=true;
+    player.jumps=0;
   }
+  if(player.invulnerable>0) player.invulnerable--;
 
-  for(const e of enemies){
-    if(!e.alive) continue;
-    e.x += e.vx;
-    e.phase += .06;
-    if(e.x<80){e.x=80;e.vx=Math.abs(e.vx);}
-    if(e.x>WORLD_W-100){e.x=WORLD_W-100;e.vx=-Math.abs(e.vx);}
-    const hitbox={x:e.x+4,y:e.y+3,w:e.w-8,h:e.h-4};
-    if(collide(player,hitbox)){loseLife();return;}
-  }
-
-  if(!keyItem.taken && collide(player,{x:keyItem.x-5,y:keyItem.y-5,w:28,h:28})){
-    keyItem.taken=true;
-    exitDoor.open=true;
-    burst(keyItem.x,keyItem.y,'#ffd700',12);
-    playSound(850);
-    showMessage('🔑 Ключ найден! Беги к выходу.',80);
-  }
-
-  for(const b of berries){
-    if(b.taken) continue;
-    b.phase += .05;
-    if(collide(player,{x:b.x-7,y:b.y-7,w:24,h:24})){
-      b.taken=true;
-      score++;
-      totalBerries++;
-      if(score>best) best=score;
-      burst(b.x,b.y,'#e74c3c',8);
-      playSound(700);
-      updateHud();
-      save();
+  for(const berry of berries){
+    if(!berry.taken&&player.x<berry.x+berry.r&&player.x+player.w>berry.x-berry.r&&
+       player.y<berry.y+berry.r&&player.y+player.h>berry.y-berry.r){
+      collectBerry(berry);
     }
   }
 
-  if(exitDoor.open && collide(player,exitDoor)){
-    const reward=Math.floor(score/10)+1;
-    coins+=reward;
-    if(score>best) best=score;
-    updateHud();
-    save();
-    running=false;
-    showMessage('🏆 Уровень пройден! Награда: '+reward+' 💵',180,()=>{
-      level=(level+1)%LEVELS.length;
-      dead=false;
-      save();
-      resetLevel();
-      running=true;
-    });
-    return;
+  for(const enemy of enemies){
+    enemy.x+=enemy.vx;
+    if(enemy.x<enemy.lo||enemy.x+enemy.w>enemy.hi) enemy.vx*=-1;
+    if(rectsOverlap(player,enemy)) hurt();
   }
 
-  player.x=Math.max(0,Math.min(WORLD_W-player.w,player.x));
-  if(player.y>WORLD_H){loseLife();return;}
-
-  cameraX=player.x-viewW/2+player.w/2;
-  cameraX=Math.max(0,Math.min(WORLD_W-viewW,cameraX));
-
-  for(const p of particles){
-    p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--;
+  for(const spike of spikes){
+    if(rectsOverlap(player,spike)) hurt();
   }
-  particles=particles.filter(p=>p.life>0);
 
-  if(messageTimer>0){
-    messageTimer--;
-    if(messageTimer===0 && !messageCallback) hideMessage();
+  if(!keyItem.taken&&rectsOverlap(player,keyItem)){
+    keyItem.taken=true;
+    exitDoor.open=true;
+    playSound(900);
+    showMessage('Ключ найден! Иди к двери 🔑',100);
   }
+
+  if(exitDoor.open&&rectsOverlap(player,exitDoor)) winLevel();
+
+  camX=Math.max(0,Math.min(WORLD_W-viewW/scale,player.x-viewW/scale/2));
 }
 
 function draw(){
-  if(!player) return;
-  const lv=LEVELS[level % LEVELS.length];
-  ctx.setTransform(scale,0,0,scale,0,0);
-  ctx.clearRect(0,0,viewW,WORLD_H);
+  const w=viewW;
+  const h=canvas.height/(window.devicePixelRatio||1);
+  ctx.clearRect(0,0,w,h);
   ctx.save();
-  ctx.translate(-cameraX,0);
+  ctx.scale(scale,scale);
+  ctx.translate(-camX,0);
 
-  ctx.fillStyle=lv.bg;
-  ctx.fillRect(cameraX,0,viewW,WORLD_H);
-  ctx.fillStyle=lv.ground;
-  ctx.fillRect(cameraX,WORLD_H-40,viewW,40);
-  ctx.fillStyle='#47742b';
-  ctx.fillRect(cameraX,WORLD_H-44,viewW,4);
+  const sky=ctx.createLinearGradient(0,0,0,WORLD_H);
+  sky.addColorStop(0,'#7dd3fc');
+  sky.addColorStop(1,'#d9f99d');
+  ctx.fillStyle=sky;
+  ctx.fillRect(camX,0,w/scale,WORLD_H);
 
-  for(let x=Math.floor(cameraX/40)*40;x<cameraX+viewW+40;x+=40){
-    ctx.fillStyle='#3a6b1e';
-    ctx.fillRect(x,WORLD_H-40,18,3);
+  ctx.fillStyle='#86efac';
+  for(let i=0;i<18;i++){
+    const x=i*100;
+    ctx.beginPath();
+    ctx.arc(x,GROUND_Y+28,38,Math.PI,0);
+    ctx.fill();
   }
 
   for(const p of platforms){
-    const px=p.x+p.shift;
-    ctx.fillStyle='#555';ctx.fillRect(px,p.y,p.w,p.h);
-    ctx.fillStyle='#888';ctx.fillRect(px+2,p.y+2,p.w-4,4);
+    ctx.fillStyle='#854d0e';
+    ctx.fillRect(p.x,p.y,p.w,p.h);
+    ctx.fillStyle='#65a30d';
+    ctx.fillRect(p.x,p.y,p.w,6);
   }
 
-  for(const s of spikes){
-    ctx.fillStyle='#aaa';
+  for(const spike of spikes){
+    ctx.fillStyle='#ef4444';
     ctx.beginPath();
-    ctx.moveTo(s.x,s.y+s.h);ctx.lineTo(s.x+s.w/2,s.y);
-    ctx.lineTo(s.x+s.w,s.y+s.h);ctx.closePath();ctx.fill();
+    ctx.moveTo(spike.x,spike.y+spike.h);
+    ctx.lineTo(spike.x+spike.w/2,spike.y);
+    ctx.lineTo(spike.x+spike.w,spike.y+spike.h);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  for(const berry of berries){
+    if(berry.taken) continue;
+    ctx.fillStyle='#e11d48';
+    ctx.beginPath();
+    ctx.arc(berry.x,berry.y,berry.r,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle='#22c55e';
+    ctx.fillRect(berry.x-2,berry.y-berry.r-5,4,6);
   }
 
   if(!keyItem.taken){
-    ctx.fillStyle='#ffd700';
-    ctx.beginPath();ctx.arc(keyItem.x+8,keyItem.y+8,8,0,Math.PI*2);ctx.fill();
-    ctx.fillRect(keyItem.x+11,keyItem.y+6,14,4);
-    ctx.fillRect(keyItem.x+19,keyItem.y+6,3,9);
+    ctx.fillStyle='#facc15';
+    ctx.beginPath();
+    ctx.arc(keyItem.x+6,keyItem.y+7,6,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillRect(keyItem.x+11,keyItem.y+5,8,4);
+    ctx.fillRect(keyItem.x+15,keyItem.y+8,3,5);
   }
 
-  ctx.fillStyle=exitDoor.open?'#22c55e':'#475569';
+  ctx.fillStyle=exitDoor.open?'#22c55e':'#7c3aed';
   ctx.fillRect(exitDoor.x,exitDoor.y,exitDoor.w,exitDoor.h);
-  ctx.font='22px Arial';ctx.textAlign='center';
-  ctx.fillText(exitDoor.open?'🚪':'🔒',exitDoor.x+exitDoor.w/2,exitDoor.y+34);
+  ctx.fillStyle='#fde047';
+  ctx.beginPath();
+  ctx.arc(exitDoor.x+30,exitDoor.y+40,3,0,Math.PI*2);
+  ctx.fill();
 
-  for(const b of berries){
-    if(b.taken) continue;
-    const by=b.y+Math.sin(b.phase)*3;
-    ctx.fillStyle='#e74c3c';
-    ctx.beginPath();ctx.arc(b.x,by,8,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#27ae60';ctx.fillRect(b.x-2,by-10,4,5);
-  }
-
-  const enemySkin=ENEMY_SKINS.find(s=>s.id===enemySkinId()) || ENEMY_SKINS[0];
-  for(const e of enemies){
-    if(!e.alive) continue;
-    const ey=e.y+Math.sin(e.phase)*3;
-    ctx.fillStyle=enemySkin.color;
-    ctx.fillRect(e.x+4,ey,e
-                    ctx.fillRect(e.x+4,ey,e.w-8,e.h-7);
+  const enemyColor=(ENEMY_SKINS.find(s=>s.id===enemySkin)||ENEMY_SKINS[0]).color;
+  for(const enemy of enemies){
+    ctx.fillStyle=enemyColor;
+    ctx.fillRect(enemy.x+3,enemy.y+7,enemy.w-6,enemy.h-7);
     ctx.fillStyle='#fff';
-    ctx.fillRect(e.x+9,ey+10,5,5);
-    ctx.fillRect(e.x+19,ey+10,5,5);
+    ctx.fillRect(enemy.x+8,enemy.y+13,6,6);
+    ctx.fillRect(enemy.x+20,enemy.y+13,6,6);
     ctx.fillStyle='#111';
-    ctx.fillRect(e.x+11,ey+12,2,2);
-    ctx.fillRect(e.x+21,ey+12,2,2);
+    ctx.fillRect(enemy.x+10,enemy.y+15,3,3);
+    ctx.fillRect(enemy.x+22,enemy.y+15,3,3);
   }
 
-  const skin=HERO_SKINS.find(s=>s.id===heroSkin)||HERO_SKINS[0];
-  ctx.fillStyle=skin.color;
-  ctx.fillRect(player.x+3,player.y+11,player.w-6,player.h-11);
-  ctx.fillStyle=skin.hat;
-  ctx.fillRect(player.x+2,player.y+5,player.w-4,9);
-  ctx.fillRect(player.x+7,player.y,player.w-14,7);
-  ctx.fillStyle='#ffdfb5';
-  ctx.fillRect(player.x+7,player.y+8,player.w-14,10);
-  ctx.fillStyle='#111';
-  ctx.fillRect(player.x+12,player.y+12,3,3);
-  ctx.fillRect(player.x+20,player.y+12,3,3);
-  ctx.fillStyle='#222';
-  ctx.fillRect(player.x+5,player.y+player.h-4,8,4);
-  ctx.fillRect(player.x+17,player.y+player.h-4,8,4);
-
-  for(const p of particles){
-    ctx.globalAlpha=Math.max(0,p.life/35);
-    ctx.fillStyle=p.color;
-    ctx.fillRect(p.x,p.y,4,4);
+  const hero=HERO_SKINS.find(s=>s.id===heroSkin)||HERO_SKINS[0];
+  if(player.invulnerable===0||Math.floor(player.invulnerable/6)%2===0){
+    ctx.fillStyle=hero.color;
+    ctx.fillRect(player.x+3,player.y+12,player.w-6,player.h-12);
+    ctx.fillStyle=hero.hat;
+    ctx.fillRect(player.x+2,player.y+6,player.w-4,8);
+    ctx.fillRect(player.x+7,player.y,player.w-14,8);
+    ctx.fillStyle='#ffdfb5';
+    ctx.fillRect(player.x+7,player.y+10,player.w-14,10);
+    ctx.fillStyle='#111';
+    ctx.fillRect(player.x+12,player.y+13,3,3);
+    ctx.fillRect(player.x+20,player.y+13,3,3);
   }
-  ctx.globalAlpha=1;
+
   ctx.restore();
-
-  if(!exitDoor.open){
-    ctx.fillStyle='#ffffffaa';
-    ctx.font='14px Arial';
-    ctx.textAlign='center';
-    ctx.fillText('Найди ключ 🔑',viewW/2,28);
-  }
-}
-
-function loop(){
-  update();
-  draw();
-  requestAnimationFrame(loop);
 }
 
 function jump(){
@@ -561,25 +548,25 @@ function jump(){
   }
 }
 
-function showOverlay(id){
-  $(id).classList.add('show');
-}
-function hideOverlay(id){
-  $(id).classList.remove('show');
+function startGame(){
+  $('startOverlay').classList.remove('show');
+  $('pauseOverlay').classList.remove('show');
+  $('shopOverlay').classList.remove('show');
+  $('tasksOverlay').classList.remove('show');
+  paused=false;
+  dead=false;
+  if(lives<=0) lives=3;
+  running=true;
+  $('message').style.display='none';
+  $('action').style.display='none';
+  save();
 }
 
-function startGame(){
-  hideOverlay('startOverlay');
-  hideOverlay('pauseOverlay');
-  paused=false;
-  running=true;
-  if(!player) resetLevel();
-}
 function pauseGame(){
   if(!running||dead) return;
   running=false;
   paused=true;
-  showOverlay('pauseOverlay');
+  $('pauseOverlay').classList.add('show');
 }
 
 function drawShop(){
@@ -591,28 +578,19 @@ function drawShop(){
   const selected=shopTab==='hero'?heroSkin:enemySkin;
 
   for(const item of items){
-    const isOwned=owned.includes(item.id);
-    const isSelected=selected===item.id;
     const card=document.createElement('div');
     card.className='card';
-
     const info=document.createElement('div');
-    info.className='ci';
-    info.innerHTML='<b>'+item.name+'</b>'+
-      (item.desc?item.desc+'<br>':'')+
-      (item.price===0?'Бесплатно':'Цена: '+item.price+' 💵');
-
+    info.className='info';
+    info.innerHTML='<b>'+item.name+'</b>'+(item.price===0?'Бесплатно':'Цена: '+item.price+' 💵');
     const button=document.createElement('button');
-    button.className='cb'+(isSelected?' eq':'')+(!isOwned&&coins<item.price?' dis':'');
-    button.textContent=isSelected?'Выбран':isOwned?'Выбрать':'Купить';
+    button.textContent=selected===item.id?'Выбран':owned.includes(item.id)?'Выбрать':'Купить';
+    if(selected===item.id) button.classList.add('selected');
+    button.disabled=selected!==item.id&&!owned.includes(item.id)&&coins<item.price;
 
     button.onclick=()=>{
-      if(isSelected) return;
-      if(!isOwned){
-        if(coins<item.price){
-          showMessage('Не хватает монет 💵',90);
-          return;
-        }
+      if(!owned.includes(item.id)){
+        if(coins<item.price) return;
         coins-=item.price;
         owned.push(item.id);
       }
@@ -622,7 +600,6 @@ function drawShop(){
       updateHud();
       drawShop();
     };
-
     card.append(info,button);
     list.appendChild(card);
   }
@@ -632,28 +609,22 @@ function drawTasks(){
   const list=$('tasksList');
   list.innerHTML='';
   const tasks=[
-    {id:'t10',title:'Собери 10 ягод',goal:10,reward:30},
-    {id:'t30',title:'Собери 30 ягод',goal:30,reward:80},
-    {id:'t75',title:'Собери 75 ягод',goal:75,reward:200}
+    {id:'berries10',title:'Собери 10 ягод',goal:10,reward:30},
+    {id:'berries30',title:'Собери 30 ягод',goal:30,reward:80},
+    {id:'berries75',title:'Собери 75 ягод',goal:75,reward:200}
   ];
-
   for(const task of tasks){
     const done=claimed.includes(task.id);
     const complete=totalBerries>=task.goal;
     const card=document.createElement('div');
     card.className='card';
-
     const info=document.createElement('div');
-    info.className='ci';
-    info.innerHTML='<b>'+task.title+'</b>'+
-      'Прогресс: '+Math.min(totalBerries,task.goal)+'/'+task.goal+
+    info.className='info';
+    info.innerHTML='<b>'+task.title+'</b>Прогресс: '+Math.min(totalBerries,task.goal)+'/'+task.goal+
       '<br>Награда: '+task.reward+' 💵';
-
     const button=document.createElement('button');
-    button.className='cb'+(done?' dis':'');
     button.textContent=done?'Получено':complete?'Забрать':'В процессе';
     button.disabled=done||!complete;
-
     button.onclick=()=>{
       if(done||!complete) return;
       claimed.push(task.id);
@@ -662,90 +633,107 @@ function drawTasks(){
       updateHud();
       drawTasks();
     };
-
     card.append(info,button);
     list.appendChild(card);
   }
 }
 
-$('startPlayBtn').onclick=startGame;
-$('resumeBtn').onclick=startGame;
-$('restartBtn').onclick=()=>{
-  hideOverlay('pauseOverlay');
-  paused=false;
-  dead=false;
+function openShop(returnTo){
+  panelReturn=returnTo;
+  shopTab='hero';
+  $('heroTab').classList.add('active');
+  $('enemyTab').classList.remove('active');
+  drawShop();
+  $('shopOverlay').classList.add('show');
+}
+function closeShop(){
+  $('shopOverlay').classList.remove('show');
+  if(panelReturn==='pause'){
+    $('pauseOverlay').classList.add('show');
+    paused=true;
+    running=false;
+  }else if(panelReturn==='game'){
+    paused=resumeAfterPanel;
+    running=resumeAfterPanel;
+  }
+}
+function openTasks(returnTo){
+  panelReturn=returnTo;
+  drawTasks();
+  $('tasksOverlay').classList.add('show');
+}
+function closeTasks(){
+  $('tasksOverlay').classList.remove('show');
+  if(panelReturn==='pause'){
+    $('pauseOverlay').classList.add('show');
+    paused=true;
+    running=false;
+  }else if(panelReturn==='game'){
+    paused=resumeAfterPanel;
+    running=resumeAfterPanel;
+  }
+}
+
+$('playButton').onclick=startGame;
+$('resumeButton').onclick=startGame;
+$('restartButton').onclick=()=>{
+  lives=3;
   resetLevel();
-  running=true;
+  startGame();
 };
-$('pauseBtn').onclick=pauseGame;
+$('pauseButton').onclick=pauseGame;
 
-$('startShopBtn').onclick=()=>{
-  shopTab='hero';
-  $('tabHero').classList.add('active');
-  $('tabEnemy').classList.remove('active');
-  drawShop();
-  showOverlay('shopOverlay');
+$('shopButton').onclick=()=>{
+  resumeAfterPanel=running;
+  running=false;
+  openShop('game');
 };
-$('shopBtn').onclick=()=>{
-  shopTab='hero';
-  $('tabHero').classList.add('active');
-  $('tabEnemy').classList.remove('active');
-  drawShop();
-  showOverlay('shopOverlay');
+$('startShop').onclick=()=>openShop('start');
+$('pauseShop').onclick=()=>{
+  $('pauseOverlay').classList.remove('show');
+  openShop('pause');
 };
-$('pauseShopBtn').onclick=()=>{
-  hideOverlay('pauseOverlay');
-  paused=false;
-  shopTab='hero';
-  $('tabHero').classList.add('active');
-  $('tabEnemy').classList.remove('active');
-  drawShop();
-  showOverlay('shopOverlay');
-};
-$('shopCloseBtn').onclick=()=>hideOverlay('shopOverlay');
+$('closeShop').onclick=closeShop;
 
-$('tabHero').onclick=()=>{
+$('heroTab').onclick=()=>{
   shopTab='hero';
-  $('tabHero').classList.add('active');
-  $('tabEnemy').classList.remove('active');
+  $('heroTab').classList.add('active');
+  $('enemyTab').classList.remove('active');
   drawShop();
 };
-$('tabEnemy').onclick=()=>{
+$('enemyTab').onclick=()=>{
   shopTab='enemy';
-  $('tabEnemy').classList.add('active');
-  $('tabHero').classList.remove('active');
+  $('enemyTab').classList.add('active');
+  $('heroTab').classList.remove('active');
   drawShop();
 };
 
-$('startTasksBtn').onclick=()=>{
-  drawTasks();
-  showOverlay('tasksOverlay');
+$('tasksButton').onclick=()=>{
+  resumeAfterPanel=running;
+  running=false;
+  openTasks('game');
 };
-$('tasksBtn').onclick=()=>{
-  drawTasks();
-  showOverlay('tasksOverlay');
-};
-$('tasksCloseBtn').onclick=()=>hideOverlay('tasksOverlay');
+$('startTasks').onclick=()=>openTasks('start');
+$('closeTasks').onclick=closeTasks;
 
-$('soundBtn').onclick=()=>{
+$('sound').onclick=()=>{
   soundOn=!soundOn;
   updateHud();
   save();
 };
-
-$('diffBtn').onclick=()=>{
-  const index=DIFFICULTIES.findIndex(d=>d.id===difficulty);
-  difficulty=DIFFICULTIES[(index+1)%DIFFICULTIES.length].id;
+$('difficulty').onclick=()=>{
+  const i=DIFFICULTIES.findIndex(d=>d.id===difficulty);
+  difficulty=DIFFICULTIES[(i+1)%DIFFICULTIES.length].id;
+  for(const enemy of enemies) enemy.vx*=DIFFICULTIES.find(d=>d.id===difficulty).mult;
   updateHud();
   save();
-  resetLevel();
 };
 
-function bindHold(buttonId,direction){
-  const button=$(buttonId);
-  const set=(value,event)=>{
-    if(event) event.preventDefault();
-    if(direction==='left') leftHeld=value;
+function bindHold(id,which){
+  const button=$(id);
+  const set=(value,e)=>{
+    if(e)e.preventDefault();
+    if(which==='left')leftHeld=value;
     else rightHeld=value;
     button.classList.toggle('active',value);
   };
@@ -755,27 +743,23 @@ function bindHold(buttonId,direction){
   });
   button.addEventListener('pointerup',e=>set(false,e));
   button.addEventListener('pointercancel',e=>set(false,e));
-  button.addEventListener('lostpointercapture',e=>set(false,e));
+  button.addEventListener('lostpointercapture',()=>set(false));
 }
-bindHold('btnLeft','left');
-bindHold('btnRight','right');
+bindHold('left','left');
+bindHold('right','right');
 
-$('btnJump').addEventListener('pointerdown',e=>{
+$('jump').addEventListener('pointerdown',e=>{
   e.preventDefault();
   jump();
 });
 
 window.addEventListener('keydown',e=>{
-  if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','w','W'].includes(e.key)){
-    e.preventDefault();
-  }
+  if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','w','W'].includes(e.key)) e.preventDefault();
   keys[e.key]=true;
-  if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W'){
-    if(!e.repeat) jump();
-  }
+  if((e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')&&!e.repeat) jump();
   if(e.key==='Escape'){
-    if($('pauseOverlay').classList.contains('show')) startGame();
-    else if(running) pauseGame();
+    if(running) pauseGame();
+    else if(paused) startGame();
   }
 });
 window.addEventListener('keyup',e=>{keys[e.key]=false;});
@@ -787,7 +771,12 @@ window.addEventListener('blur',()=>{
 
 resetLevel();
 updateHud();
-loop();
+function loop(){
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
 </script>
 </body>
-</html> 
+</html>
